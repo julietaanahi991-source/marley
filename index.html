@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marley B2B 360 | Experiencia de Café</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- MODAL ACCESO PERSONAL MARLEY (ADMIN) -->
+    <div id="admin-login-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="close-admin-modal"><i class="ph ph-x"></i></button>
+            <div class="text-center mb-8">
+                <img src="assets/images/logomarley.png" alt="Marley Coffee" style="height: 70px; max-width: 100%; object-fit: contain; margin: 0 auto 20px;">
+                <h2 style="font-size: 1.5rem;">ACCESO PERSONAL MARLEY</h2>
+                <p style="color: var(--mc-gray-600); font-size: 0.9rem; margin-top: 10px;">Acceso exclusivo para personal autorizado de Marley Coffee.</p>
+            </div>
+            <form id="admin-login-form">
+                <div id="admin-error" class="hidden" style="background: #fee2e2; color: var(--mc-red); padding: 10px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.9rem; text-align: center;">Credenciales incorrectas.</div>
+                <div class="form-group">
+                    <label>CORREO ELECTRÓNICO</label>
+                    <input type="email" id="admin-user" class="form-control" required value="admin.demo@marley.local" placeholder="nombre@marleycoffee.cl">
+                </div>
+                <div class="form-group" style="position: relative;">
+                    <label>CONTRASEÑA</label>
+                    <input type="password" id="admin-pass" class="form-control" required value="MarleyDemo2026!" placeholder="••••••••••••">
+                    <button type="button" class="btn-icon" style="position: absolute; right: 15px; top: 38px; color: var(--mc-gray-600);" onclick="const p=document.getElementById('admin-pass'); p.type=p.type==='password'?'text':'password';"><i class="ph ph-eye"></i></button>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.9rem;">
+                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;"><input type="checkbox"> Recordar sesión</label>
+                    <a href="#" style="color: var(--mc-green); font-weight: 500;">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">INGRESAR</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL MARLEY ACADEMY VIDEO -->
+    <div id="academy-video-modal" class="modal-overlay hidden">
+        <div class="modal-content large" style="background: var(--mc-black); padding: 0; border: none; overflow: hidden;">
+            <button class="modal-close" id="close-academy-modal" style="color: var(--mc-white); z-index: 10; background: rgba(0,0,0,0.5); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;"><i class="ph ph-x"></i></button>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <!-- Placeholder Video Container -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--mc-white); text-align: center; padding: 20px;">
+                    <i class="ph ph-video-camera" style="font-size: 4rem; color: var(--mc-yellow); margin-bottom: 20px;"></i>
+                    <h3 id="academy-modal-title" style="font-size: 1.5rem; margin-bottom: 10px;">TITULO VIDEO</h3>
+                    <p style="color: var(--mc-gray-300);">Contenido demostrativo / referencial Marley Academy.</p>
+                </div>
+            </div>
+            <div style="padding: 20px; background: var(--mc-off-white); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h4 style="color: var(--mc-black); font-size: 1rem; margin-bottom: 5px;">¿No resolviste el problema?</h4>
+                    <p style="color: var(--mc-gray-600); font-size: 0.85rem;">Nuestro equipo técnico puede ayudarte.</p>
+                </div>
+                <a href="#soporte" class="btn btn-accent" onclick="document.getElementById('academy-video-modal').classList.add('hidden')">Solicitar Soporte</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <a href="#home" class="logo">
+                <img src="assets/images/logomarley.png" alt="Marley Coffee Chile">
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="nav-desktop">
+                <a href="#home">Inicio</a>
+                <a href="#modelos">Modelos de Negocio</a>
+                <a href="#productos">Productos</a>
+                <a href="#academy">Marley Academy</a>
+                <a href="#soporte">Soporte</a>
+                
+                <div style="display: flex; align-items: center; gap: 15px; margin-left: 15px; border-left: 1px solid var(--mc-gray-600); padding-left: 15px;">
+                    <a href="#portal-login" style="color: var(--mc-gray-300);">Portal Clientes</a>
+                    <button class="btn-icon" id="open-admin-btn" title="Acceso Personal Marley" style="color: var(--mc-white); font-size: 1.5rem;">
+                        <i class="ph ph-user-circle"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Hamburger -->
+            <button class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <nav class="nav-mobile" id="mobile-nav">
+        <a href="#home">Inicio</a>
+        <a href="#modelos">Modelos de Negocio</a>
+        <a href="#productos">Productos</a>
+        <a href="#academy">Marley Academy</a>
+        <a href="#soporte">Soporte</a>
+        <a href="#portal-login" style="color: var(--mc-yellow);">Portal Clientes</a>
+        <a href="#" id="open-admin-mobile" style="font-size: 1rem; color: var(--mc-gray-300); border: none; margin-top: 20px;"><i class="ph ph-user-circle"></i> Acceso Personal Marley</a>
+    </nav>
+
+    <!-- MAIN APP CONTAINER -->
+    <main id="app-root">
+        
+        <!-- ==========================================
+             VISTA 1: HOME (Portada Visual)
+        =========================================== -->
+        <div id="view-home" class="view active">
+            
+            <!-- Carrusel Principal (Video/Imagen) -->
+            <section class="mc-slider" id="home-slider">
+                <!-- Slide 1: B2B General -->
+                <div class="mc-slide active">
+                    <video autoplay muted loop playsinline poster="assets/images/marley-hero-b2b.jpg" class="mc-slide-bg" style="object-fit: cover; width: 100%; height: 100%;"></video>
+                    <div class="mc-slide-overlay"></div>
+                    <div class="container mc-slide-content">
+                        <h2>CAFÉ MARLEY PARA TU NEGOCIO</h2>
+                        <p>Soluciones de café, equipamiento y abastecimiento para cada operación.</p>
+                        <a href="#productos" class="btn btn-accent">COTIZA</a>
+                    </div>
+                </div>
+                <!-- Slide 2: Experiencia Marley -->
+                <div class="mc-slide">
+                    <video autoplay muted loop playsinline poster="assets/images/marley-cafe-granos.png" class="mc-slide-bg" style="object-fit: cover; width: 100%; height: 100%;"></video>
+                    <div class="mc-slide-overlay"></div>
+                    <div class="container mc-slide-content">
+                        <h2>UNA EXPERIENCIA MARLEY PARA CADA NEGOCIO</h2>
+                        <p>Calidad, continuidad y soporte para acompañar tu operación.</p>
+                        <a href="#productos" class="btn btn-accent">COTIZA</a>
+                    </div>
+                </div>
+                <!-- Slide 3: Ready to Drink -->
+                <div class="mc-slide" style="cursor: pointer;" onclick="window.location.hash='#productos'">
+                    <img src="assets/images/banner_rtd_marley.jpg" alt="Ready To Drink" class="mc-slide-bg" style="object-fit: cover; opacity: 1;">
+                    <div class="mc-slide-overlay" style="background: transparent;"></div>
+                    <a href="#productos" style="position: absolute; inset: 0; z-index: 10;"></a>
+                </div>
+                <div class="mc-slider-controls">
+                    <div class="mc-slider-dots"></div>
+                </div>
+            </section>
+
+            <!-- Accesos a Modelos de Negocio -->
+            <section class="section">
+                <div class="container">
+                    <h2 class="text-center mb-8">ENCUENTRA TU MODELO DE NEGOCIO</h2>
+                    <div class="dashboard-grid">
+                        <!-- HORECA -->
+                        <a href="#horeca" class="card-model">
+                            <img src="assets/images/horeca.jpg" alt="HORECA" class="card-model-bg">
+                            <div class="card-model-overlay"></div>
+                            <div class="card-model-content">
+                                <div class="card-model-icon green"><i class="ph ph-chef-hat"></i></div>
+                                <h3 class="card-model-title">HORECA</h3>
+                                <p class="card-model-subtitle">Hoteles · Restaurantes · Cafeterías</p>
+                                <p class="card-model-desc">Calidad, preparación y continuidad para entregar una experiencia de café consistente.</p>
+                                <div class="card-model-btn">CONOCE LA SOLUCIÓN <i class="ph ph-arrow-right"></i></div>
+                            </div>
+                        </a>
+                        
+                        <!-- EMPRESAS -->
+                        <a href="#ocs" class="card-model">
+                            <img src="assets/images/empresas-ocs.jpg" alt="Empresas / OCS" class="card-model-bg">
+                            <div class="card-model-overlay"></div>
+                            <div class="card-model-content">
+                                <div class="card-model-icon yellow"><i class="ph ph-buildings"></i></div>
+                                <h3 class="card-model-title">EMPRESAS / OCS</h3>
+                                <p class="card-model-subtitle">Oficinas · Empresas · Instituciones</p>
+                                <p class="card-model-desc">Café, máquinas, abastecimiento y soporte para acompañar cada jornada.</p>
+                                <div class="card-model-btn">CONOCE LA SOLUCIÓN <i class="ph ph-arrow-right"></i></div>
+                            </div>
+                        </a>
+
+                        <!-- ESTACIONES -->
+                        <a href="#estaciones" class="card-model">
+                            <img src="assets/images/estaciones-servicio.jpg" alt="Estaciones" class="card-model-bg">
+                            <div class="card-model-overlay"></div>
+                            <div class="card-model-content">
+                                <div class="card-model-icon green"><i class="ph ph-gas-pump"></i></div>
+                                <h3 class="card-model-title">ESTACIONES</h3>
+                                <p class="card-model-subtitle">Estaciones de servicio · Minimarkets</p>
+                                <p class="card-model-desc">Rapidez, disponibilidad y una experiencia consistente en cada punto de venta.</p>
+                                <div class="card-model-btn">CONOCE LA SOLUCIÓN <i class="ph ph-arrow-right"></i></div>
+                            </div>
+                        </a>
+
+                        <!-- PANADERIAS -->
+                        <a href="#panaderias" class="card-model">
+                            <img src="assets/images/panaderias.jpg" alt="Panaderías" class="card-model-bg">
+                            <div class="card-model-overlay"></div>
+                            <div class="card-model-content">
+                                <div class="card-model-icon yellow"><i class="ph ph-croissant"></i></div>
+                                <h3 class="card-model-title">PANADERÍAS</h3>
+                                <p class="card-model-subtitle">Panaderías · Cafeterías de barrio</p>
+                                <p class="card-model-desc">Una solución simple para complementar la oferta, facilitar la preparación y potenciar el local.</p>
+                                <div class="card-model-btn">CONOCE LA SOLUCIÓN <i class="ph ph-arrow-right"></i></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloques Promocionales -->
+            <section class="section" style="background: var(--mc-black); color: var(--mc-white);">
+                <div class="container">
+                    <div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                        <div style="padding: 40px; border: 1px solid var(--mc-gray-800); border-radius: var(--radius-md);">
+                            <h3 class="mb-4" style="color: var(--mc-yellow);">CATÁLOGO B2B</h3>
+                            <p class="mb-8" style="color: var(--mc-gray-300);">Descubre nuestras máquinas profesionales, granos de especialidad e insumos operacionales.</p>
+                            <a href="#productos" class="btn btn-secondary" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Productos</a>
+                        </div>
+                        <div style="padding: 40px; border: 1px solid var(--mc-gray-800); border-radius: var(--radius-md);">
+                            <h3 class="mb-4" style="color: var(--mc-green-light);">MARLEY ACADEMY</h3>
+                            <p class="mb-8" style="color: var(--mc-gray-300);">Capacitación práctica para operar equipos y lograr la preparación perfecta.</p>
+                            <a href="#academy" class="btn btn-secondary" style="border-color: var(--mc-white); color: var(--mc-white);">Aprender</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             VISTAS 2-5: MODELOS DE NEGOCIO (RUTAS)
+        =========================================== -->
+        
+        <!-- HORECA -->
+        <div id="view-horeca" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#modelos" class="btn btn-secondary mb-8" style="font-size: 0.8rem; padding: 6px 12px;"><i class="ph ph-arrow-left"></i> Volver</a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h2 style="font-size: 3rem; margin-bottom: 20px;">HORECA</h2>
+                            <h3 style="color: var(--mc-gray-600); font-size: 1.2rem; margin-bottom: 30px; text-transform: none; font-family: var(--font-body); font-weight: 400;">Hoteles, Restaurantes y Cafeterías</h3>
+                            <p style="font-size: 1.1rem; margin-bottom: 20px;">Una experiencia de café a la altura de tu gastronomía y hospitalidad. Garantizamos calidad en taza y continuidad operativa.</p>
+                            <ul style="margin-bottom: 40px;">
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-green); margin-right: 10px;"></i><strong>Calidad:</strong> Granos de especialidad (Buffalo Soldier).</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-green); margin-right: 10px;"></i><strong>Preparación:</strong> Formación continua a través de Academy.</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-green); margin-right: 10px;"></i><strong>Continuidad:</strong> Soporte técnico preventivo y reactivo ágil.</li>
+                            </ul>
+                            
+                            <h4 class="mb-4" style="border-top: 1px solid var(--mc-gray-200); padding-top: 20px;">Equipamiento Recomendado</h4>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/maquina_bar.jpg" alt="Máquina Bar" style="width: 100px; height: 100px; object-fit: contain; background: white; padding: 5px; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">MÁQUINA LÍNEA BAR</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Equipos espresso para baristas. Máximo control en taza.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 30px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/marley-cafe-granos.png" alt="Buffalo Soldier" style="width: 100px; height: 100px; object-fit: contain; background: white; padding: 5px; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">BUFFALO SOLDIER</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Formato: Grano Entero 1KG.</p>
+                                </div>
+                            </div>
+                            
+                            <a href="#view-soporte" class="btn btn-accent w-full text-center mb-4" onclick="alert('Cotizando solución HORECA (Demo)');">COTIZAR ESTA SOLUCIÓN</a>
+                            <p style="text-align: center; font-size: 0.8rem; color: var(--mc-gray-600);">¿Tu operación tiene necesidades diferentes? <a href="#productos" style="color: var(--mc-green); font-weight: bold;">Ver otras alternativas</a></p>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <img src="assets/images/horeca.jpg" alt="HORECA" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- EMPRESAS / OCS -->
+        <div id="view-ocs" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#modelos" class="btn btn-secondary mb-8" style="font-size: 0.8rem; padding: 6px 12px;"><i class="ph ph-arrow-left"></i> Volver</a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; flex-direction: row-reverse;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h2 style="font-size: 3rem; margin-bottom: 20px;">EMPRESAS / OCS</h2>
+                            <h3 style="color: var(--mc-gray-600); font-size: 1.2rem; margin-bottom: 30px; text-transform: none; font-family: var(--font-body); font-weight: 400;">Oficinas, Empresas e Instituciones</h3>
+                            <p style="font-size: 1.1rem; margin-bottom: 20px;">Potencia tus espacios de trabajo con un servicio integral. Café de grano recién molido a un botón de distancia.</p>
+                            <ul style="margin-bottom: 40px;">
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-yellow); margin-right: 10px;"></i><strong>Autonomía:</strong> Equipos fáciles de usar (Self-Service).</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-yellow); margin-right: 10px;"></i><strong>Abastecimiento:</strong> Control de stock y consumibles corporativos.</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-yellow); margin-right: 10px;"></i><strong>Soporte:</strong> Mantenciones periódicas programadas.</li>
+                            </ul>
+
+                            <h4 class="mb-4" style="border-top: 1px solid var(--mc-gray-200); padding-top: 20px;">Equipamiento Recomendado</h4>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/maquina_oficina.jpg" alt="Máquina Oficina" style="width: 100px; height: 100px; object-fit: contain; background: white; padding: 5px; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">MÁQUINA LÍNEA OFICINA</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Máquinas automáticas optimizadas para espacios corporativos.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 30px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/marley-vaso-sustentable.png" alt="Insumos" style="width: 100px; height: 100px; object-fit: contain; background: white; padding: 5px; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">INSUMOS Y REPOSICIÓN</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Vasos, revolvedores y azúcar Marley.</p>
+                                </div>
+                            </div>
+
+                            <a href="#view-soporte" class="btn btn-accent w-full text-center mb-4" onclick="alert('Cotizando solución Empresas (Demo)');">COTIZAR ESTA SOLUCIÓN</a>
+                            <p style="text-align: center; font-size: 0.8rem; color: var(--mc-gray-600);">¿Tu operación tiene necesidades diferentes? <a href="#productos" style="color: var(--mc-green); font-weight: bold;">Ver otras alternativas</a></p>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <img src="assets/images/empresas-ocs.jpg" alt="Oficinas" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ESTACIONES -->
+        <div id="view-estaciones" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#modelos" class="btn btn-secondary mb-8" style="font-size: 0.8rem; padding: 6px 12px;"><i class="ph ph-arrow-left"></i> Volver</a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h2 style="font-size: 3rem; margin-bottom: 20px;">ESTACIONES Y CONVENIENCIA</h2>
+                            <h3 style="color: var(--mc-gray-600); font-size: 1.2rem; margin-bottom: 30px; text-transform: none; font-family: var(--font-body); font-weight: 400;">Estaciones de servicio y Minimarkets</h3>
+                            <p style="font-size: 1.1rem; margin-bottom: 20px;">Soluciones diseñadas para la velocidad. Consistencia y rapidez en escenarios de alto tránsito de clientes.</p>
+                            <ul style="margin-bottom: 40px;">
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-green); margin-right: 10px;"></i><strong>Rapidez:</strong> Operación a un solo toque.</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-green); margin-right: 10px;"></i><strong>Alta Rotación:</strong> Soluciones rentables de alto flujo.</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-green); margin-right: 10px;"></i><strong>Disponibilidad:</strong> Productos Ready to Drink.</li>
+                            </ul>
+
+                            <h4 class="mb-4" style="border-top: 1px solid var(--mc-gray-200); padding-top: 20px;">Equipamiento Recomendado</h4>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/maquina_cafe_al_paso.jpg" alt="Café Al Paso" style="width: 100px; height: 100px; object-fit: contain; background: white; padding: 5px; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">LÍNEA AL PASO</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Máquina superautomática para preparación rápida y consistente.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 30px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/banner_rtd_marley.jpg" alt="Ready to Drink" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">READY TO DRINK</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Latas de café frío. Venta rápida y complementaria.</p>
+                                </div>
+                            </div>
+
+                            <a href="#view-soporte" class="btn btn-accent w-full text-center mb-4" onclick="alert('Cotizando solución Estaciones (Demo)');">COTIZAR ESTA SOLUCIÓN</a>
+                            <p style="text-align: center; font-size: 0.8rem; color: var(--mc-gray-600);">¿Tu operación tiene necesidades diferentes? <a href="#productos" style="color: var(--mc-green); font-weight: bold;">Ver otras alternativas</a></p>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <img src="assets/images/estaciones-servicio.jpg" alt="Estaciones" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANADERIAS -->
+        <div id="view-panaderias" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#modelos" class="btn btn-secondary mb-8" style="font-size: 0.8rem; padding: 6px 12px;"><i class="ph ph-arrow-left"></i> Volver</a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; flex-direction: row-reverse;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h2 style="font-size: 3rem; margin-bottom: 20px;">PANADERÍAS</h2>
+                            <h3 style="color: var(--mc-gray-600); font-size: 1.2rem; margin-bottom: 30px; text-transform: none; font-family: var(--font-body); font-weight: 400;">Panaderías, Puntos de Venta y Locales</h3>
+                            <p style="font-size: 1.1rem; margin-bottom: 20px;">Añade valor a tu negocio integrando una propuesta de café premium sin complicaciones operativas para tus vendedores.</p>
+                            <ul style="margin-bottom: 40px;">
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-yellow); margin-right: 10px;"></i><strong>Rentabilidad:</strong> Complementa tu oferta horneada y sube el ticket promedio.</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-yellow); margin-right: 10px;"></i><strong>Sencillez:</strong> Capacitación rápida para el equipo de ventas.</li>
+                                <li class="mb-2"><i class="ph ph-check-circle" style="color: var(--mc-yellow); margin-right: 10px;"></i><strong>Equipamiento:</strong> Máquinas que optimizan el espacio en mostrador.</li>
+                            </ul>
+
+                            <h4 class="mb-4" style="border-top: 1px solid var(--mc-gray-200); padding-top: 20px;">Equipamiento Recomendado</h4>
+                            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px; background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm);">
+                                <img src="assets/images/maquina_pods.jpg" alt="Máquina Pods" style="width: 100px; height: 100px; object-fit: contain; background: white; padding: 5px; border-radius: 5px;">
+                                <div>
+                                    <h5 style="margin-bottom: 5px; color: var(--mc-black);">LÍNEA PODS</h5>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Sistema de dosis individual para control absoluto del inventario y preparación sencilla.</p>
+                                </div>
+                            </div>
+
+                            <a href="#view-soporte" class="btn btn-accent w-full text-center mb-4" onclick="alert('Cotizando solución Panaderías (Demo)');">COTIZAR ESTA SOLUCIÓN</a>
+                            <p style="text-align: center; font-size: 0.8rem; color: var(--mc-gray-600);">¿Tu operación tiene necesidades diferentes? <a href="#productos" style="color: var(--mc-green); font-weight: bold;">Ver otras alternativas</a></p>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <img src="assets/images/panaderias.jpg" alt="Panaderías" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             VISTA 6: PRODUCTOS B2B
+        =========================================== -->
+        <div id="view-productos" class="view">
+            <section class="section">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h2>CATÁLOGO B2B OPERACIONAL</h2>
+                        <p style="color: var(--mc-gray-600); max-width: 600px; margin: 0 auto;">Equipamiento e insumos exclusivos para clientes comerciales Marley Coffee.</p>
+                    </div>
+
+                    <!-- 1. MÁQUINAS -->
+                    <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">1. MÁQUINAS</h3>
+                    <div class="dashboard-grid mb-8">
+                        <div class="card card-top-black">
+                            <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
+                                <img src="assets/images/maquina_cafe_al_paso.jpg" alt="Línea Al Paso" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">LÍNEA AL PASO</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-2">SUPERAUTOMÁTICAS</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Operación a un toque. Ideal para alto flujo y conveniencia.</p>
+                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Estaciones, Minimarkets.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                        </div>
+                        <div class="card card-top-black">
+                            <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
+                                <img src="assets/images/maquina_bar.jpg" alt="Línea Bar" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">LÍNEA BAR</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-2">TRADICIONALES</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Equipos espresso para baristas. Máximo control en taza.</p>
+                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> HORECA, Cafeterías.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                        </div>
+                        <div class="card card-top-black">
+                            <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
+                                <img src="assets/images/maquina_oficina.jpg" alt="Línea Oficina" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">LÍNEA OFICINA</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold;" class="mb-2">COMPACTAS</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Máquinas automáticas optimizadas para espacios corporativos.</p>
+                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Empresas, OCS.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                        </div>
+                        <div class="card card-top-black">
+                            <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
+                                <img src="assets/images/maquina_pods.jpg" alt="Línea Pods" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">LÍNEA PODS</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold;" class="mb-2">DOSIS INDIVIDUAL</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Sistemas de cápsulas o pods para control absoluto de inventario.</p>
+                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Habitaciones Hotel, Pymes.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                        </div>
+                    </div>
+
+                    <!-- 2. REPOSICIÓN -->
+                    <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">2. REPOSICIÓN DE CAFÉ</h3>
+                    <div class="dashboard-grid mb-8">
+                        <div class="card card-top-green">
+                            <img src="assets/images/marley-cafe-granos.png" alt="Buffalo Soldier" style="height: 150px; object-fit: contain; margin-bottom: 15px;">
+                            <h4 class="mb-2">BUFFALO SOLDIER</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Formato: Grano Entero 1KG</p>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);" class="mb-4">Máquinas: Superautomáticas / Tradicionales</p>
+                        </div>
+                        <div class="card card-top-yellow">
+                            <img src="assets/images/marley-producto-molido.png" alt="One Love" style="height: 150px; object-fit: contain; margin-bottom: 15px;">
+                            <h4 class="mb-2">ONE LOVE</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Formato: Café Molido</p>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);" class="mb-4">Máquinas: Filtrados, V60</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. READY TO DRINK -->
+                    <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">3. READY TO DRINK</h3>
+                    <div class="dashboard-grid mb-8" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="card card-top-yellow">
+                            <div style="height: 250px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 10px; background: white;">
+                                <img src="assets/images/lataCaramel.jpg" alt="Caramel" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">CARAMEL</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Café frío listo para tomar con suave toque de caramelo.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Agregando lata Caramel (Demo)');">$2.290</a>
+                        </div>
+                        <div class="card card-top-yellow">
+                            <div style="height: 250px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 10px; background: white;">
+                                <img src="assets/images/lataVainilla.jpg" alt="Vainilla Latte" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">VAINILLA LATTE</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">El clásico latte frío con el equilibrio perfecto de vainilla.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Agregando lata Vainilla (Demo)');">$2.290</a>
+                        </div>
+                        <div class="card card-top-yellow">
+                            <div style="height: 250px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 10px; background: white;">
+                                <img src="assets/images/lataCappuccino.jpg" alt="Cappuccino" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">CAPPUCCINO</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Auténtico cappuccino frío, intensidad y cremosidad.</p>
+                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Agregando lata Cappuccino (Demo)');">$2.290</a>
+                        </div>
+                    </div>
+
+                    <!-- 4. INSUMOS -->
+                    <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">4. INSUMOS OPERACIONALES</h3>
+                    <div class="dashboard-grid">
+                        <div class="card card-top-black">
+                            <div style="height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; background: white;">
+                                <img src="assets/images/marley-vaso-sustentable.png" alt="Vasos" style="max-height: 100%; object-fit: contain;">
+                            </div>
+                            <h4 class="mb-2">VASOS COMPOSTABLES</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Formatos: 8oz, 12oz, 16oz</p>
+                        </div>
+                        <div class="card card-top-black">
+                            <div style="height: 150px; overflow: hidden; margin-bottom: 15px; border-radius: var(--radius-sm); position: relative;">
+                                <img src="assets/images/tapasyrevolvedores.jpg" alt="Tapas y Revolvedores" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <h4 class="mb-2">TAPAS Y REVOLVEDORES</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Complemento servicio Take-Away</p>
+                        </div>
+                        <div class="card card-top-black">
+                            <div style="height: 150px; overflow: hidden; margin-bottom: 15px; border-radius: var(--radius-sm); position: relative;">
+                                <img src="assets/images/azucaryendulzante.jpg" alt="Azúcar y Endulzante" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <h4 class="mb-2">AZÚCAR Y ENDULZANTE</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Sachets oficiales Marley</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             VISTA 7: ACADEMY
+        =========================================== -->
+        <div id="view-academy" class="view">
+            <section class="section" style="background: var(--mc-black); color: var(--mc-white); min-height: 80vh; display: flex; align-items: center;">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h2 style="color: var(--mc-yellow); font-size: 3rem; margin-bottom: 10px;">MARLEY ACADEMY</h2>
+                        <p style="font-size: 1.2rem; color: var(--mc-gray-300);">Aprende. Prepara. Opera mejor.</p>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card video-card" style="background: transparent; border: 1px solid var(--mc-gray-800); border-top: 4px solid var(--mc-green); display: flex; flex-direction: column; height: 100%;" data-title="OPERACIÓN Y LIMPIEZA">
+                            <img src="assets/images/maquina_bar.jpg" alt="Video Placeholder" class="card-image" style="opacity: 0.7;">
+                            <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
+                            <h3 class="mb-2" style="color: var(--mc-white);">OPERACIÓN Y LIMPIEZA</h3>
+                            <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.9rem;">Video referencial sobre operación, limpieza y cuidado de máquinas de café.</p>
+                            <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Video</span>
+                        </div>
+                        <div class="card video-card" style="background: transparent; border: 1px solid var(--mc-gray-800); border-top: 4px solid var(--mc-yellow); display: flex; flex-direction: column; height: 100%;" data-title="PREPARACIÓN PERFECTA">
+                            <img src="assets/images/marley-producto-molido.png" alt="Preparación" class="card-image" style="opacity: 0.7;">
+                            <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
+                            <h3 class="mb-2" style="color: var(--mc-white);">PREPARACIÓN PERFECTA</h3>
+                            <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.9rem;">Video referencial sobre preparación, utilización adecuada del equipo y consistencia.</p>
+                            <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Video</span>
+                        </div>
+                        <div class="card video-card" style="background: transparent; border: 1px solid var(--mc-gray-800); border-top: 4px solid var(--mc-green); display: flex; flex-direction: column; height: 100%;" data-title="RESOLUCIÓN DE PROBLEMAS">
+                            <img src="assets/images/marley-cafe-granos.png" alt="Soporte visual" class="card-image" style="opacity: 0.7;">
+                            <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
+                            <h3 class="mb-2" style="color: var(--mc-white);">RESOLUCIÓN DE PROBLEMAS</h3>
+                            <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.9rem;">Comprobaciones básicas antes de solicitar soporte.</p>
+                            <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Video</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             VISTA 8: SOPORTE (STEPPER)
+        =========================================== -->
+        <div id="view-soporte" class="view">
+            <section class="section">
+                <div class="container">
+                    <div class="text-center mb-8">
+                        <h2>SOPORTE TÉCNICO B2B</h2>
+                        <p style="color: var(--mc-gray-600);">Solicita asistencia en 4 pasos simples.</p>
+                    </div>
+
+                    <div class="stepper-container">
+                        <form id="support-stepper-form">
+                            <!-- Paso 1 -->
+                            <div class="step-pane active" id="st-step-1">
+                                <p style="font-weight: bold; color: var(--mc-green); font-size: 0.9rem; margin-bottom: 10px;">PASO 1 DE 4</p>
+                                <h3 class="mb-4">IDENTIFICACIÓN DEL CLIENTE</h3>
+                                <div class="form-group"><label>Empresa *</label><input type="text" class="form-control" required></div>
+                                <div class="form-group"><label>RUT *</label><input type="text" class="form-control" required></div>
+                                <div class="form-group"><label>Correo responsable *</label><input type="email" class="form-control" required></div>
+                                <div class="form-group"><label>Teléfono *</label><input type="tel" class="form-control" required></div>
+                                <button type="button" class="btn btn-primary w-full st-next" data-next="2">CONTINUAR <i class="ph ph-arrow-right"></i></button>
+                            </div>
+
+                            <!-- Paso 2 -->
+                            <div class="step-pane" id="st-step-2">
+                                <p style="font-weight: bold; color: var(--mc-green); font-size: 0.9rem; margin-bottom: 10px;">PASO 2 DE 4</p>
+                                <h3 class="mb-4">IDENTIFICACIÓN DEL EQUIPO</h3>
+                                <div class="form-group"><label>Punto/Local *</label><input type="text" class="form-control" required placeholder="Ej. Sucursal Providencia"></div>
+                                <div class="form-group"><label>Máquina (Modelo) *</label><input type="text" class="form-control" required></div>
+                                <div class="form-group"><label>ID de máquina (Si lo conoce)</label><input type="text" class="form-control"></div>
+                                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                                    <button type="button" class="btn btn-secondary w-full st-prev" data-prev="1"><i class="ph ph-arrow-left"></i> ATRÁS</button>
+                                    <button type="button" class="btn btn-primary w-full st-next" data-next="3">CONTINUAR <i class="ph ph-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Paso 3 -->
+                            <div class="step-pane" id="st-step-3">
+                                <p style="font-weight: bold; color: var(--mc-green); font-size: 0.9rem; margin-bottom: 10px;">PASO 3 DE 4</p>
+                                <h3 class="mb-4">¿QUÉ PROBLEMA TIENES?</h3>
+                                <div class="form-group">
+                                    <label>Selecciona el tipo de falla:</label>
+                                    <select class="form-control" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option>No enciende</option>
+                                        <option>No dispensa agua / café</option>
+                                        <option>Problema de temperatura</option>
+                                        <option>Fuga de líquido</option>
+                                        <option>Mensaje de error en pantalla</option>
+                                        <option>Otro</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Descripción adicional</label>
+                                    <textarea class="form-control" rows="3" placeholder="Detalla el problema..."></textarea>
+                                </div>
+                                <div class="form-group mb-4">
+                                    <button type="button" class="btn btn-secondary w-full" style="font-size: 0.9rem;" onclick="alert('Funcionalidad de cámara demo');"><i class="ph ph-camera"></i> ADJUNTAR FOTOGRAFÍA</button>
+                                </div>
+                                
+                                <div style="background: var(--mc-gray-100); padding: 15px; border-radius: var(--radius-sm); margin-bottom: 20px; text-align: center;">
+                                    <p style="font-weight: 500; font-size: 0.9rem; margin-bottom: 10px;">¿Quieres intentar resolverlo ahora?</p>
+                                    <a href="#academy" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;">Ver guía en Marley Academy</a>
+                                </div>
+
+                                <div style="display: flex; gap: 10px;">
+                                    <button type="button" class="btn btn-secondary w-full st-prev" data-prev="2"><i class="ph ph-arrow-left"></i> ATRÁS</button>
+                                    <button type="button" class="btn btn-primary w-full st-next" data-next="4">CONTINUAR <i class="ph ph-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Paso 4 -->
+                            <div class="step-pane" id="st-step-4">
+                                <p style="font-weight: bold; color: var(--mc-green); font-size: 0.9rem; margin-bottom: 10px;">PASO 4 DE 4</p>
+                                <h3 class="mb-4">REVISAR Y ENVIAR</h3>
+                                <div style="background: var(--mc-off-white); padding: 20px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.9rem;">
+                                    <p class="mb-2"><strong>Cliente:</strong> Información registrada.</p>
+                                    <p class="mb-2"><strong>Equipo:</strong> Sucursal Providencia, Máquina genérica.</p>
+                                    <p><strong>Falla:</strong> Identificada.</p>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button type="button" class="btn btn-secondary w-full st-prev" data-prev="3"><i class="ph ph-arrow-left"></i> ATRÁS</button>
+                                    <button type="button" class="btn btn-accent w-full" id="st-submit">ENVIAR SOLICITUD DE SOPORTE</button>
+                                </div>
+                            </div>
+
+                            <!-- Éxito -->
+                            <div class="step-pane text-center" id="st-step-success">
+                                <i class="ph ph-check-circle" style="font-size: 5rem; color: var(--mc-green); margin-bottom: 20px;"></i>
+                                <h3 class="mb-2">SOLICITUD RECIBIDA</h3>
+                                <p class="mb-4">Número de solicitud: <strong>ST-40291</strong></p>
+                                <p style="color: var(--mc-gray-600); margin-bottom: 30px;">Nuestro equipo técnico evaluará el caso. Puedes consultar el estado desde el Portal Clientes.</p>
+                                <a href="#portal" class="btn btn-secondary">Ir a Portal Clientes</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             VISTA 9: PORTAL LOGIN (Cliente)
+        =========================================== -->
+        <div id="view-portal-login" class="view">
+            <div style="display: flex; align-items: center; min-height: calc(100vh - 80px);">
+                <div class="container">
+                    <div class="stepper-container" style="max-width: 450px;">
+                    <div class="text-center mb-8">
+                        <i class="ph ph-lock-key" style="font-size: 3rem; color: var(--mc-green); margin-bottom: 10px;"></i>
+                        <h2>PORTAL CLIENTES MARLEY</h2>
+                        <p style="color: var(--mc-gray-600); margin-top: 10px;">Gestiona tu operación Marley desde un solo lugar.</p>
+                    </div>
+                    <form id="portal-login-form">
+                        <div class="form-group"><label>Correo / Usuario</label><input type="text" class="form-control" id="portal-user" required value="demo" placeholder="demo"></div>
+                        <div class="form-group" style="position: relative;">
+                            <label>Contraseña</label><input type="password" class="form-control" id="portal-pass" required value="demo" placeholder="demo">
+                            <button type="button" class="btn-icon" style="position: absolute; right: 15px; top: 38px; color: var(--mc-gray-600);" onclick="const p=document.getElementById('portal-pass'); p.type=p.type==='password'?'text':'password';"><i class="ph ph-eye"></i></button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.9rem;">
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;"><input type="checkbox"> Recordar sesión</label>
+                            <a href="#" style="color: var(--mc-green); font-weight: 500;">Recuperar contraseña</a>
+                        </div>
+                        <button type="submit" class="btn btn-accent w-full">INGRESAR</button>
+                    </form>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             VISTA 10: PORTAL DASHBOARD (Logística)
+        =========================================== -->
+        <div id="view-portal" class="view">
+            
+            <!-- Modal de Solicitud de Reposición -->
+            <div id="modal-reposicion" class="modal-overlay hidden">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="document.getElementById('modal-reposicion').classList.add('hidden')"><i class="ph ph-x"></i></button>
+                    <h3 class="mb-4">SOLICITAR REPOSICIÓN</h3>
+                    <div style="background: var(--mc-gray-100); padding: 15px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+                        <p><strong>Producto:</strong> Vasos 8oz</p>
+                        <p><strong>Stock actual:</strong> 18% (Crítico)</p>
+                        <p><strong>Punto/Local:</strong> Cafetería Principal</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad Solicitada (Cajas)</label>
+                        <input type="number" class="form-control" value="2" min="1">
+                    </div>
+                    <button class="btn btn-accent w-full" id="btn-confirmar-reposicion">CONFIRMAR REPOSICIÓN</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <section class="section" style="padding-top: 40px;">
+                <div class="container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h2 style="font-size: 2rem;">HOTEL DEMO</h2>
+                            <p style="color: var(--mc-gray-600);">ID Cliente: B2B-00128</p>
+                        </div>
+                        <button class="btn btn-secondary" id="portal-logout"><i class="ph ph-sign-out"></i> Cerrar Sesión</button>
+                    </div>
+
+                    <!-- Alertas Críticas -->
+                    <h3 class="mb-4" style="color: var(--mc-red);"><i class="ph ph-warning-circle"></i> REQUIERE TU ATENCIÓN</h3>
+                    <div class="dashboard-grid mb-8">
+                        <div class="card card-top-red" style="border-top-color: var(--mc-red);">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                                <div>
+                                    <h4 style="font-size: 1.2rem;">VASOS 8oz</h4>
+                                    <p style="color: var(--mc-red); font-weight: bold; font-size: 0.9rem;"><i class="ph ph-warning"></i> STOCK 18% (CRÍTICO)</p>
+                                </div>
+                            </div>
+                            <p style="color: var(--mc-gray-600); font-size: 0.9rem; margin-bottom: 20px;">Reposición recomendada urgentemente.</p>
+                            <button class="btn btn-primary mt-auto w-full" onclick="document.getElementById('modal-reposicion').classList.remove('hidden')">Solicitar Reposición</button>
+                        </div>
+                        <div class="card card-top-yellow" style="border-top-color: var(--mc-yellow);">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                                <div>
+                                    <h4 style="font-size: 1.2rem;">CAFÉ EN GRANO</h4>
+                                    <p style="color: var(--mc-yellow); font-weight: bold; font-size: 0.9rem;"><i class="ph ph-info"></i> STOCK 35% (ATENCIÓN)</p>
+                                </div>
+                            </div>
+                            <p style="color: var(--mc-gray-600); font-size: 0.9rem; margin-bottom: 20px;">Considera solicitar reposición pronto.</p>
+                            <button class="btn btn-secondary mt-auto w-full" onclick="document.getElementById('modal-reposicion').classList.remove('hidden')">Solicitar Reposición</button>
+                        </div>
+                    </div>
+
+                    <!-- Seguimiento Logístico y Máquinas -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        
+                        <!-- Panel Logístico -->
+                        <div style="flex: 2; min-width: 300px;">
+                            <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">SEGUIMIENTO LOGÍSTICO</h3>
+                            <div class="card" id="logistics-panel">
+                                <p style="color: var(--mc-gray-600); margin-bottom: 15px;">No hay pedidos en curso.</p>
+                                <p style="font-size: 0.9rem; color: var(--mc-gray-300);">Las solicitudes de reposición aparecerán aquí.</p>
+                            </div>
+                        </div>
+
+                        <!-- Panel Máquinas -->
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">TUS MÁQUINAS</h3>
+                            <div class="card">
+                                <h4 class="mb-2">MÁQUINA MC-20342</h4>
+                                <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Punto: Cafetería Principal</p>
+                                <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-4">ESTADO: NORMAL</p>
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <a href="#soporte" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px;">Soporte Técnico</a>
+                                    <a href="#academy" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px;">Ver Academy</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             VISTA 11: PORTAL PERSONAL MARLEY (Admin)
+        =========================================== -->
+        <div id="view-admin" class="view">
+            <section class="section" style="padding-top: 40px; background: var(--mc-off-white);">
+                <div class="container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h2 style="font-size: 2rem;">ADMINISTRACIÓN MARLEY B2B</h2>
+                            <p style="color: var(--mc-gray-600);">Panel de Control Logístico y Operacional</p>
+                        </div>
+                        <button class="btn btn-secondary" id="admin-logout"><i class="ph ph-sign-out"></i> Cerrar Sesión</button>
+                    </div>
+
+                    <!-- A. RESUMEN GENERAL -->
+                    <h3 class="mb-4">A. RESUMEN GENERAL</h3>
+                    <div class="dashboard-grid mb-8">
+                        <div class="card card-top-black text-center" style="padding: 15px;">
+                            <h4 style="font-size: 2rem; color: var(--mc-green);">42</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);">Clientes B2B</p>
+                        </div>
+                        <div class="card card-top-black text-center" style="padding: 15px;">
+                            <h4 style="font-size: 2rem; color: var(--mc-green);">108</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);">Máquinas Instaladas</p>
+                        </div>
+                        <div class="card card-top-yellow text-center" style="padding: 15px;">
+                            <h4 style="font-size: 2rem; color: var(--mc-yellow);" id="admin-pedidos-count">0</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);">Pedidos Activos</p>
+                        </div>
+                        <div class="card card-top-red text-center" style="padding: 15px;">
+                            <h4 style="font-size: 2rem; color: var(--mc-red);">2</h4>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);">Alertas Críticas</p>
+                        </div>
+                    </div>
+
+                    <!-- PESTAÑAS ADMIN -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">
+                        <button class="btn btn-secondary" onclick="document.getElementById('admin-tab-pedidos').classList.remove('hidden'); document.getElementById('admin-tab-clientes').classList.add('hidden');">Gestión Logística (D, E, G)</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('admin-tab-clientes').classList.remove('hidden'); document.getElementById('admin-tab-pedidos').classList.add('hidden');">Directorio (B, C, F)</button>
+                    </div>
+
+                    <!-- TAB LOGISTICA -->
+                    <div id="admin-tab-pedidos">
+                        <h3 class="mb-4">GESTIÓN DE PEDIDOS Y REPOSICIÓN</h3>
+                        <div class="card mb-8">
+                            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--mc-gray-200);">
+                                        <th style="padding: 10px;">ID Pedido</th>
+                                        <th style="padding: 10px;">Cliente / Sucursal</th>
+                                        <th style="padding: 10px;">Productos</th>
+                                        <th style="padding: 10px;">Estado</th>
+                                        <th style="padding: 10px;">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-pedidos-list">
+                                    <tr><td colspan="5" style="padding: 15px; text-align: center;">No hay pedidos registrados</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3 class="mb-4">TRAZABILIDAD LOGÍSTICA</h3>
+                        <div class="card" id="admin-trazabilidad">
+                            <p style="color: var(--mc-gray-600);">Selecciona un pedido para ver su trazabilidad.</p>
+                        </div>
+                    </div>
+
+                    <!-- TAB DIRECTORIO -->
+                    <div id="admin-tab-clientes" class="hidden">
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 300px;">
+                                <h3 class="mb-4">CLIENTES B2B</h3>
+                                <div class="card">
+                                    <h4 class="mb-2">HOTEL DEMO (B2B-00128)</h4>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Modelo: HORECA</p>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Sucursales: 1 | Máquinas: 1</p>
+                                    <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold; margin-top: 10px;">ESTADO: AL DÍA</p>
+                                </div>
+                            </div>
+                            <div style="flex: 1; min-width: 300px;">
+                                <h3 class="mb-4">MÁQUINAS INSTALADAS</h3>
+                                <div class="card">
+                                    <h4 class="mb-2">MC-20342 (LÍNEA BAR)</h4>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Cliente: HOTEL DEMO</p>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Mantención: 15/11/2026</p>
+                                    <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold; margin-top: 10px;">ESTADO: NORMAL</p>
+                                </div>
+                            </div>
+                            <div style="flex: 1; min-width: 300px;">
+                                <h3 class="mb-4">TICKETS SOPORTE</h3>
+                                <div class="card">
+                                    <h4 class="mb-2">ST-40291</h4>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Cliente: HOTEL DEMO</p>
+                                    <p style="font-size: 0.8rem; color: var(--mc-gray-600);">Problema: Identificado</p>
+                                    <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold; margin-top: 10px;">ESTADO: PENDIENTE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="background-color: #242424; color: var(--mc-white); padding: 60px 0 0 0; font-family: 'Courier New', Courier, monospace;">
+        <div class="container">
+            <div class="footer-grid" style="display: grid; grid-template-columns: 350px 1fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 60px;">
+                <!-- Left Column -->
+                <div style="border-right: 1px solid #444; padding-right: 30px; display: flex; flex-direction: column; align-items: center;">
+                    <img src="assets/images/logomarley.png" alt="Marley Coffee Chile" style="height: 80px; max-width: 100%; object-fit: contain; margin-bottom: 30px; filter: invert(1); mix-blend-mode: screen;">
+                    
+                    <div class="social-icons" style="display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center;">
+                        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%;"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%;"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%;"><i class="ph ph-youtube-logo"></i></a>
+                        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%;"><i class="ph ph-tiktok-logo"></i></a>
+                        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%;"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%;"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                    
+                    <div style="width: 100%; border-bottom: 1px solid #444; margin-bottom: 30px;"></div>
+                    
+                    <div style="font-size: 0.9rem; line-height: 1.6; text-align: left; width: 100%;">
+                        Oficinas: Av. México 515, Recoleta.<br>
+                        Santiago de Chile.<br>
+                        servicioalcliente@marleycoffee.cl<br>
+                        Comercial Dicalla S.A
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h3 class="footer-title" style="color: var(--mc-yellow); font-size: 1rem; border-bottom: 1px solid #444; padding-bottom: 15px; margin-bottom: 20px;">ENLACES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Historia</a></li>
+                        <li><a href="#">Valores de marca</a></li>
+                        <li><a href="#">Experiencia Marley Coffee y Hard Rock Cafe</a></li>
+                        <li><a href="#">Cyberday</a></li>
+                        <li><a href="#">Cyber Monday</a></li>
+                        <li><a href="#">FUNDACIÓN REFORESTEMOS</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Links 2 -->
+                <div>
+                    <h3 class="footer-title" style="color: var(--mc-yellow); font-size: 1rem; border-bottom: 1px solid #444; padding-bottom: 15px; margin-bottom: 20px;">PRODUCTOS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Café</a></li>
+                        <li><a href="#">Té e infusiones</a></li>
+                        <li><a href="#">Accesorios</a></li>
+                        <li><a href="#">Guía de regalos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 3 -->
+                <div>
+                    <h3 class="footer-title" style="color: var(--mc-yellow); font-size: 1rem; border-bottom: 1px solid #444; padding-bottom: 15px; margin-bottom: 20px;">ASISTENCIA</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contáctanos</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Canal de denuncias</a></li>
+                        <li><a href="#">Sigue tu pedido</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 4 -->
+                <div>
+                    <h3 class="footer-title" style="color: var(--mc-yellow); font-size: 1rem; border-bottom: 1px solid #444; padding-bottom: 15px; margin-bottom: 20px;">OTROS ENLACES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Política de privacidad y protección de datos</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                        <li><a href="#">Política de cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background-color: white; color: black; padding: 20px 0; text-align: center; font-size: 0.9rem; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+            <div class="container">
+                Copyright © 2025 Marley Coffee. All Rights Reserved. Developed By <strong>CETRIK</strong>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

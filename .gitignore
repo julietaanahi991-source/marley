@@ -1,0 +1,5 @@
+# Temp scripts
+test_bounds*.ps1
+*.log
+.DS_Store
+Thumbs.db
