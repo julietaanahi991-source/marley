@@ -449,4 +449,88 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('marleyOrders', JSON.stringify(orders));
         }
     };
+
+    // --- 11. ASISTENTE INTERACTIVO DE MÁQUINAS RECOMENDADAS (FOOTER) ---
+    const giroSelect = document.getElementById('footer-giro-select');
+    if (giroSelect) {
+        const girosData = {
+            'horeca': {
+                badge: 'MÁQUINA RECOMENDADA PARA HORECA',
+                badgeColor: 'var(--mc-green)',
+                title: 'MÁQUINA LÍNEA BAR (TRADICIONAL ESPRESSO)',
+                desc: 'Ideal para alta demanda gastronómica. 2 grupos termocompensados E61, lancetas de vapor de alto rendimiento y caldera de 11L para extraer la máxima crema y cuerpo de los granos Buffalo Soldier.',
+                cap: '<i class="ph ph-cup"></i> Capacidad sugerida: 150 a 350 tazas / día · Modalidad: Comodato por café o arriendo.',
+                img: 'assets/images/maquina_bar.jpg',
+                link: '#maquina-bar'
+            },
+            'oficina': {
+                badge: 'MÁQUINA RECOMENDADA PARA OFICINAS Y COWORK',
+                badgeColor: 'var(--mc-black)',
+                title: 'MÁQUINA LÍNEA OFICINA (AUTOMÁTICA COMPACTA)',
+                desc: 'Operación silenciosa con molinillo cerámico integrado, menú en español y preparación One-Touch de espresso, americano y capuchino con leche fresca.',
+                cap: '<i class="ph ph-cup"></i> Capacidad sugerida: 40 a 120 tazas / día · Modalidad: Plan All-Inclusive corporativo mensual.',
+                img: 'assets/images/maquina_oficina.jpg',
+                link: '#maquina-oficina'
+            },
+            'conveniencia': {
+                badge: 'MÁQUINA RECOMENDADA PARA ESTACIONES Y MINIMARKETS',
+                badgeColor: 'var(--mc-yellow)',
+                title: 'MÁQUINA LÍNEA AL PASO (SUPERAUTOMÁTICA ALTO FLUJO)',
+                desc: 'Autoservicio veloz de alto tránsito mediante pantalla táctil HD de 10.1". Café de grano molido al instante en 25 segundos y doble tolva para máxima autonomía.',
+                cap: '<i class="ph ph-cup"></i> Capacidad sugerida: 200 a 450 tazas / día · Modalidad: Comodato conveniencia con reposición.',
+                img: 'assets/images/maquina_cafe_al_paso.jpg',
+                link: '#maquina-al-paso'
+            },
+            'panaderia': {
+                badge: 'MÁQUINA RECOMENDADA PARA PANADERÍAS Y LOCALES',
+                badgeColor: 'var(--mc-yellow)',
+                title: 'MÁQUINA LÍNEA PODS (CÁPSULAS / MONODOSIS)',
+                desc: 'Control absoluto de stock y merma cero. Bomba de 19 bares y calentamiento en 25 segundos para preparar café de especialidad al paso sin ocupar espacio en mostrador.',
+                cap: '<i class="ph ph-cup"></i> Capacidad sugerida: 20 a 70 tazas / día · Modalidad: Comodato por pedido mínimo de cajas.',
+                img: 'assets/images/maquina_pods.jpg',
+                link: '#maquina-pods'
+            }
+        };
+
+        giroSelect.addEventListener('change', () => {
+            const val = giroSelect.value || 'horeca';
+            const data = girosData[val] || girosData['horeca'];
+
+            const imgEl = document.getElementById('recom-img');
+            const badgeEl = document.getElementById('recom-badge');
+            const titleEl = document.getElementById('recom-title');
+            const descEl = document.getElementById('recom-desc');
+            const capEl = document.getElementById('recom-cap');
+            const linkEl = document.getElementById('recom-link');
+
+            if (imgEl) imgEl.src = data.img;
+            if (badgeEl) {
+                badgeEl.textContent = data.badge;
+                badgeEl.style.background = data.badgeColor;
+                badgeEl.style.color = (data.badgeColor === 'var(--mc-yellow)') ? 'var(--mc-black)' : 'white';
+            }
+            if (titleEl) titleEl.textContent = data.title;
+            if (descEl) descEl.textContent = data.desc;
+            if (capEl) capEl.innerHTML = data.cap;
+            if (linkEl) linkEl.href = data.link;
+
+            const card = document.getElementById('footer-recommender-result');
+            if (card) {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => { card.style.transform = 'scale(1)'; }, 150);
+            }
+        });
+    }
+
+    // --- 12. VINCULAR MODAL EN TODAS LAS CARDS DE ACADEMY (INCLUYENDO PORTAL) ---
+    document.addEventListener('click', (e) => {
+        const videoCard = e.target.closest('.video-card');
+        if (videoCard) {
+            const title = videoCard.getAttribute('data-title') || videoCard.querySelector('h3, h4')?.textContent || 'MÓDULO MARLEY ACADEMY';
+            const academyTitleEl = document.getElementById('academy-modal-title');
+            const academyModalEl = document.getElementById('academy-video-modal');
+            if (academyTitleEl) academyTitleEl.textContent = title;
+            if (academyModalEl) academyModalEl.classList.remove('hidden');
+        }
+    });
 });

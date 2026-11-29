@@ -70,13 +70,26 @@
             <!-- Desktop Nav -->
             <nav class="nav-desktop">
                 <a href="#home">Inicio</a>
-                <a href="#modelos">Modelos de Negocio</a>
+                
+                <!-- Desplegable Modelos de Negocio -->
+                <div class="nav-dropdown">
+                    <a href="#modelos" class="nav-dropdown-toggle">
+                        Modelos de Negocio <i class="ph ph-caret-down" style="font-size: 0.8rem;"></i>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#horeca"><i class="ph ph-chef-hat"></i> HORECA (Hoteles y CafÃ©s)</a>
+                        <a href="#ocs"><i class="ph ph-buildings"></i> Empresas / OCS (Oficinas)</a>
+                        <a href="#estaciones"><i class="ph ph-gas-pump"></i> Estaciones y Conveniencia</a>
+                        <a href="#panaderias"><i class="ph ph-croissant"></i> PanaderÃ­as y Locales</a>
+                        <a href="#modelos" style="color: var(--mc-yellow) !important; border-top: 1px solid #333;"><i class="ph ph-squares-four"></i> Ver Todos los Modelos</a>
+                    </div>
+                </div>
+
                 <a href="#productos">Productos</a>
-                <a href="#academy">Marley Academy</a>
                 <a href="#soporte">Soporte</a>
                 
                 <div style="display: flex; align-items: center; gap: 15px; margin-left: 15px; border-left: 1px solid var(--mc-gray-600); padding-left: 15px;">
-                    <a href="#portal-login" style="color: var(--mc-gray-300);">Portal Clientes</a>
+                    <a href="#portal-login" style="color: var(--mc-yellow); font-weight: 600;"><i class="ph ph-user"></i> Portal Clientes</a>
                     <button class="btn-icon" id="open-admin-btn" title="Acceso Personal Marley" style="color: var(--mc-white); font-size: 1.5rem;">
                         <i class="ph ph-user-circle"></i>
                     </button>
@@ -94,10 +107,15 @@
     <nav class="nav-mobile" id="mobile-nav">
         <a href="#home">Inicio</a>
         <a href="#modelos">Modelos de Negocio</a>
+        <div class="mobile-submenu">
+            <a href="#horeca"><i class="ph ph-chef-hat"></i> HORECA (Hoteles y CafÃ©s)</a>
+            <a href="#ocs"><i class="ph ph-buildings"></i> Empresas / OCS (Oficinas)</a>
+            <a href="#estaciones"><i class="ph ph-gas-pump"></i> Estaciones y Conveniencia</a>
+            <a href="#panaderias"><i class="ph ph-croissant"></i> PanaderÃ­as y Locales</a>
+        </div>
         <a href="#productos">Productos</a>
-        <a href="#academy">Marley Academy</a>
         <a href="#soporte">Soporte</a>
-        <a href="#portal-login" style="color: var(--mc-yellow);">Portal Clientes</a>
+        <a href="#portal-login" style="color: var(--mc-yellow);"><i class="ph ph-lock-key"></i> Portal Clientes</a>
         <a href="#" id="open-admin-mobile" style="font-size: 1rem; color: var(--mc-gray-300); border: none; margin-top: 20px;"><i class="ph ph-user-circle"></i> Acceso Personal Marley</a>
     </nav>
 
@@ -109,36 +127,89 @@
         =========================================== -->
         <div id="view-home" class="view active">
             
-            <!-- Carrusel Principal (Video/Imagen) -->
-            <section class="mc-slider" id="home-slider">
-                <!-- Slide 1: B2B General -->
-                <div class="mc-slide active">
-                    <video autoplay muted loop playsinline poster="assets/images/marley-hero-b2b.jpg" class="mc-slide-bg" style="object-fit: cover; width: 100%; height: 100%;"></video>
-                    <div class="mc-slide-overlay"></div>
-                    <div class="container mc-slide-content">
-                        <h2>CAFÉ MARLEY PARA TU NEGOCIO</h2>
-                        <p>Soluciones de café, equipamiento y abastecimiento para cada operación.</p>
-                        <a href="#productos" class="btn btn-accent">COTIZA</a>
+            <!-- BANNER HERO ÚNICO (NEGRO CON FOTO Y SEO PROPUESTA DE VALOR) -->
+            <section class="hero-single-banner">
+                <img src="assets/images/horeca.jpg" alt="Café Marley B2B Soluciones Corporativas" class="hero-single-bg">
+                <div class="hero-single-overlay"></div>
+                <div class="container">
+                    <div class="hero-single-content">
+                        <div class="hero-badge">
+                            <i class="ph ph-coffee"></i> PROPUESTA DE VALOR MARLEY COFFEE CHILE
+                        </div>
+                        <h1>SOLUCIONES INTEGRALES DE CAFÉ B2B PARA TU NEGOCIO</h1>
+                        <p class="hero-lead">
+                            Potencia tu operación con <strong>café de especialidad 100% orgánico</strong>, <strong>máquinas de café profesionales en comodato o arriendo</strong>, soporte técnico continuo y abastecimiento garantizado para hoteles, restaurantes, cafeterías, empresas y retail en todo Chile.
+                        </p>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <a href="#productos" class="btn btn-accent" style="font-size: 1.05rem; padding: 14px 30px;">
+                                <i class="ph ph-squares-four"></i> VER PRODUCTOS
+                            </a>
+                            <a href="#soporte" class="btn btn-secondary" style="border-color: var(--mc-white); color: var(--mc-white); font-size: 1.05rem; padding: 14px 28px;">
+                                <i class="ph ph-chat-circle-dots"></i> COTIZAR ASESORÍA B2B
+                            </a>
+                        </div>
                     </div>
                 </div>
-                <!-- Slide 2: Experiencia Marley -->
-                <div class="mc-slide">
-                    <video autoplay muted loop playsinline poster="assets/images/marley-cafe-granos.png" class="mc-slide-bg" style="object-fit: cover; width: 100%; height: 100%;"></video>
-                    <div class="mc-slide-overlay"></div>
-                    <div class="container mc-slide-content">
-                        <h2>UNA EXPERIENCIA MARLEY PARA CADA NEGOCIO</h2>
-                        <p>Calidad, continuidad y soporte para acompañar tu operación.</p>
-                        <a href="#productos" class="btn btn-accent">COTIZA</a>
+            </section>
+
+            <!-- CINTURÓN DE SEGURIDAD / INFORMACIÓN GENERAL MARLEY B2B -->
+            <section class="trust-bar">
+                <div class="container">
+                    <div class="trust-bar-grid">
+                        <div class="trust-item">
+                            <div class="trust-icon"><i class="ph ph-plant"></i></div>
+                            <div>
+                                <h4>Café 100% Orgánico</h4>
+                                <p>Granos de especialidad sustentables y éticos con certificación internacional.</p>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon"><i class="ph ph-coffee"></i></div>
+                            <div>
+                                <h4>Equipamiento a Medida</h4>
+                                <p>Máquinas tradicionales, superautomáticas y pods en comodato, arriendo o venta.</p>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon"><i class="ph ph-wrench"></i></div>
+                            <div>
+                                <h4>Continuidad 24/7</h4>
+                                <p>Servicio técnico oficial, mantención preventiva y reposición rápida en todo Chile.</p>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon"><i class="ph ph-truck"></i></div>
+                            <div>
+                                <h4>Logística Conectada</h4>
+                                <p>Entregas programadas sin quiebres de stock para todas tus sucursales.</p>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon"><i class="ph ph-graduation-cap"></i></div>
+                            <div>
+                                <h4>Capacitación Exclusiva</h4>
+                                <p>Formación y calibración continua para tus baristas y personal en Academy.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <!-- Slide 3: Ready to Drink -->
-                <div class="mc-slide" style="cursor: pointer;" onclick="window.location.hash='#productos'">
-                    <img src="assets/images/banner_rtd_marley.jpg" alt="Ready To Drink" class="mc-slide-bg" style="object-fit: cover; opacity: 1;">
-                    <div class="mc-slide-overlay" style="background: transparent;"></div>
-                    <a href="#productos" style="position: absolute; inset: 0; z-index: 10;"></a>
-                </div>
-                <div class="mc-slider-controls">
-                    <div class="mc-slider-dots"></div>
+            </section>
+
+            <!-- CINTA CON MARCAS QUE YA TRABAJAN CON MARLEY -->
+            <section class="partners-bar">
+                <div class="container">
+                    <p style="color: var(--mc-yellow); font-family: var(--font-heading); letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 5px;">CONFIANZA EMPRESARIAL COMPROBADA</p>
+                    <h3 style="color: var(--mc-white); font-size: 1.8rem; letter-spacing: 1px;">EMPRESAS Y PARTNERS QUE CONFÍAN EN MARLEY COFFEE</h3>
+                    <div class="partners-grid">
+                        <div class="partner-pill"><i class="ph ph-gas-pump" style="color: var(--mc-yellow);"></i> Pronto Copec</div>
+                        <div class="partner-pill"><i class="ph ph-storefront" style="color: var(--mc-yellow);"></i> Upa! Shell</div>
+                        <div class="partner-pill"><i class="ph ph-guitar" style="color: var(--mc-yellow);"></i> Hard Rock Cafe</div>
+                        <div class="partner-pill"><i class="ph ph-bank" style="color: var(--mc-yellow);"></i> Banco Santander</div>
+                        <div class="partner-pill"><i class="ph ph-buildings" style="color: var(--mc-yellow);"></i> Universidad Adolfo Ibáñez</div>
+                        <div class="partner-pill"><i class="ph ph-fork-knife" style="color: var(--mc-yellow);"></i> Sodexo Chile</div>
+                        <div class="partner-pill"><i class="ph ph-shield-check" style="color: var(--mc-yellow);"></i> Aramark</div>
+                        <div class="partner-pill"><i class="ph ph-bed" style="color: var(--mc-yellow);"></i> Hotel W Santiago</div>
+                    </div>
                 </div>
             </section>
 
@@ -212,9 +283,9 @@
                             <a href="#productos" class="btn btn-secondary" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Productos</a>
                         </div>
                         <div style="padding: 40px; border: 1px solid var(--mc-gray-800); border-radius: var(--radius-md);">
-                            <h3 class="mb-4" style="color: var(--mc-green-light);">MARLEY ACADEMY</h3>
-                            <p class="mb-8" style="color: var(--mc-gray-300);">Capacitación práctica para operar equipos y lograr la preparación perfecta.</p>
-                            <a href="#academy" class="btn btn-secondary" style="border-color: var(--mc-white); color: var(--mc-white);">Aprender</a>
+                            <h3 class="mb-4" style="color: var(--mc-yellow);">PORTAL EXCLUSIVO CLIENTES</h3>
+                            <p class="mb-8" style="color: var(--mc-gray-300);">Gestión de stock, trazabilidad logística de pedidos y acceso exclusivo a Marley Academy.</p>
+                            <a href="#portal-login" class="btn btn-accent"><i class="ph ph-lock-key"></i> Ingresar al Portal</a>
                         </div>
                     </div>
                 </div>
@@ -403,47 +474,71 @@
                     </div>
 
                     <!-- 1. MÁQUINAS -->
-                    <h3 class="mb-4" style="border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px;">1. MÁQUINAS</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--mc-gray-200); padding-bottom: 10px; margin-bottom: 20px;">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">1. MÁQUINAS PROFESIONALES DE CAFÉ</h3>
+                            <p style="font-size: 0.85rem; color: var(--mc-gray-600); margin: 0;">Selecciona cualquier máquina para ver su ficha técnica completa y especificaciones operativas.</p>
+                        </div>
+                    </div>
                     <div class="dashboard-grid mb-8">
+                        <!-- Máquina 1: Al Paso -->
                         <div class="card card-top-black">
                             <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
                                 <img src="assets/images/maquina_cafe_al_paso.jpg" alt="Línea Al Paso" style="max-height: 100%; object-fit: contain;">
                             </div>
-                            <h4 class="mb-2">LÍNEA AL PASO</h4>
-                            <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-2">SUPERAUTOMÁTICAS</p>
-                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Operación a un toque. Ideal para alto flujo y conveniencia.</p>
+                            <h4 class="mb-1">LÍNEA AL PASO</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-2">SUPERAUTOMÁTICA ALTO FLUJO</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-3">Operación a un toque. Ideal para alto flujo y conveniencia.</p>
                             <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Estaciones, Minimarkets.</p>
-                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                            <div style="display: flex; gap: 8px; margin-top: auto;">
+                                <a href="#maquina-al-paso" class="btn btn-secondary w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Ficha Técnica</a>
+                                <a href="#soporte" class="btn btn-accent w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Cotizar</a>
+                            </div>
                         </div>
+
+                        <!-- Máquina 2: Bar -->
                         <div class="card card-top-black">
                             <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
                                 <img src="assets/images/maquina_bar.jpg" alt="Línea Bar" style="max-height: 100%; object-fit: contain;">
                             </div>
-                            <h4 class="mb-2">LÍNEA BAR</h4>
-                            <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-2">TRADICIONALES</p>
-                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Equipos espresso para baristas. Máximo control en taza.</p>
+                            <h4 class="mb-1">LÍNEA BAR</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-2">TRADICIONAL BARISTA</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-3">Equipos espresso para baristas. Máximo control en taza.</p>
                             <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> HORECA, Cafeterías.</p>
-                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                            <div style="display: flex; gap: 8px; margin-top: auto;">
+                                <a href="#maquina-bar" class="btn btn-secondary w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Ficha Técnica</a>
+                                <a href="#soporte" class="btn btn-accent w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Cotizar</a>
+                            </div>
                         </div>
+
+                        <!-- Máquina 3: Oficina -->
                         <div class="card card-top-black">
                             <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
                                 <img src="assets/images/maquina_oficina.jpg" alt="Línea Oficina" style="max-height: 100%; object-fit: contain;">
                             </div>
-                            <h4 class="mb-2">LÍNEA OFICINA</h4>
-                            <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold;" class="mb-2">COMPACTAS</p>
-                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Máquinas automáticas optimizadas para espacios corporativos.</p>
-                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Empresas, OCS.</p>
-                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                            <h4 class="mb-1">LÍNEA OFICINA</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold;" class="mb-2">COMPACTA CORPORATIVA</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-3">Máquinas automáticas optimizadas para espacios corporativos.</p>
+                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Empresas, Cowork, OCS.</p>
+                            <div style="display: flex; gap: 8px; margin-top: auto;">
+                                <a href="#maquina-oficina" class="btn btn-secondary w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Ficha Técnica</a>
+                                <a href="#soporte" class="btn btn-accent w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Cotizar</a>
+                            </div>
                         </div>
+
+                        <!-- Máquina 4: Pods -->
                         <div class="card card-top-black">
                             <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin: -24px -24px 20px -24px; padding: 20px; background: white;">
                                 <img src="assets/images/maquina_pods.jpg" alt="Línea Pods" style="max-height: 100%; object-fit: contain;">
                             </div>
-                            <h4 class="mb-2">LÍNEA PODS</h4>
-                            <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold;" class="mb-2">DOSIS INDIVIDUAL</p>
-                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-4">Sistemas de cápsulas o pods para control absoluto de inventario.</p>
-                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Habitaciones Hotel, Pymes.</p>
-                            <a href="#view-soporte" class="btn btn-accent mt-auto text-center" onclick="alert('Funcionalidad de cotización demo');">Cotizar</a>
+                            <h4 class="mb-1">LÍNEA PODS</h4>
+                            <p style="font-size: 0.8rem; color: var(--mc-yellow); font-weight: bold;" class="mb-2">DOSIS INDIVIDUAL / CÁPSULAS</p>
+                            <p style="font-size: 0.9rem; color: var(--mc-gray-600);" class="mb-3">Sistemas de cápsulas o pods para control absoluto de inventario.</p>
+                            <p style="font-size: 0.8rem; margin-bottom: 15px;"><strong>Operación:</strong> Habitaciones Hotel, Pymes, Locales.</p>
+                            <div style="display: flex; gap: 8px; margin-top: auto;">
+                                <a href="#maquina-pods" class="btn btn-secondary w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Ficha Técnica</a>
+                                <a href="#soporte" class="btn btn-accent w-full text-center" style="font-size: 0.8rem; padding: 8px 10px;">Cotizar</a>
+                            </div>
                         </div>
                     </div>
 
@@ -522,40 +617,264 @@
             </section>
         </div>
 
+        <!-- ==========================================
+             VISTAS DE PRODUCTO: FICHAS INDIVIDUALES POR CAFETERA
+        =========================================== -->
+
+        <!-- 1. FICHA: LÃNEA BAR -->
+        <div id="view-maquina-bar" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#productos" class="btn btn-secondary mb-4" style="font-size: 0.85rem; padding: 8px 16px;">
+                        <i class="ph ph-arrow-left"></i> Volver a Productos
+                    </a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 50px; align-items: flex-start; margin-top: 15px;">
+                        <div style="flex: 1; min-width: 320px; text-align: center; background: var(--mc-off-white); padding: 40px; border-radius: var(--radius-md); border: 1px solid var(--mc-gray-200);">
+                            <img src="assets/images/maquina_bar.jpg" alt="MÃ¡quina LÃ­nea Bar" style="max-height: 420px; margin: 0 auto; object-fit: contain;">
+                            <div style="margin-top: 20px;">
+                                <span class="badge" style="background: var(--mc-green); color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 0.85rem;">TRADICIONAL ESPRESSO PROFESIONAL</span>
+                            </div>
+                        </div>
+                        <div style="flex: 1.3; min-width: 320px;">
+                            <span style="color: var(--mc-green); font-weight: bold; letter-spacing: 1.5px; font-size: 0.85rem; text-transform: uppercase;">CAFETERA PARA BARISTAS Y ESPECIALIDAD</span>
+                            <h2 style="font-size: 2.8rem; margin: 5px 0 15px;">MÃQUINA LÃNEA BAR</h2>
+                            <p style="font-size: 1.15rem; color: var(--mc-gray-600); margin-bottom: 25px;">
+                                DiseÃ±ada para hoteles, restaurantes de alta gastronomÃ­a y cafeterÃ­as de especialidad que exigen mÃ¡xima precisiÃ³n tÃ©rmica, consistencia en taza y potencia de vapor ininterrumpida.
+                            </p>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-yellow); padding-bottom: 8px; margin-bottom: 15px;">ESPECIFICACIONES TÃ‰CNICAS</h4>
+                            <table class="product-spec-table">
+                                <tr><td class="spec-name">Capacidad recomendada</td><td>150 a 350 tazas / dÃ­a</td></tr>
+                                <tr><td class="spec-name">Grupos de erogaciÃ³n</td><td>2 Grupos Termocompensados E61</td></tr>
+                                <tr><td class="spec-name">Caldera</td><td>Cobre de 11 Litros con intercambiador tÃ©rmico</td></tr>
+                                <tr><td class="spec-name">Sistema de Vapor</td><td>2 Lancetas Cool-Touch multidireccionales + Grifo de agua caliente</td></tr>
+                                <tr><td class="spec-name">ConexiÃ³n HÃ­drica</td><td>Red de agua potable directa con kit purificador incluido</td></tr>
+                                <tr><td class="spec-name">AlimentaciÃ³n y Potencia</td><td>220V - 50Hz / 3.400 W</td></tr>
+                                <tr><td class="spec-name">Dimensiones y Peso</td><td>710 x 540 x 510 mm / 56 kg</td></tr>
+                            </table>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-green); padding-bottom: 8px; margin: 25px 0 15px;">MODALIDADES DE CONTRATACIÃ“N B2B</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-green); margin-bottom: 5px;">COMODATO 100%</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">MÃ¡quina bonificada sujeta a consumo mensual acordado de cafÃ© en grano Marley.</p>
+                                </div>
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-yellow); margin-bottom: 5px;">ARRIENDO OPERATIVO</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">Canon mensual fijo con instalaciÃ³n, calibraciÃ³n y mantenciÃ³n preventiva 24/7 incluida.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                <a href="#soporte" class="btn btn-accent" style="padding: 14px 28px; font-size: 1rem;">
+                                    <i class="ph ph-file-text"></i> COTIZAR ESTA CAFETERA
+                                </a>
+                                <a href="#productos" class="btn btn-secondary" style="padding: 14px 24px; font-size: 1rem;">
+                                    Ver Otras Cafeteras
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2. FICHA: LÃNEA AL PASO -->
+        <div id="view-maquina-al-paso" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#productos" class="btn btn-secondary mb-4" style="font-size: 0.85rem; padding: 8px 16px;">
+                        <i class="ph ph-arrow-left"></i> Volver a Productos
+                    </a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 50px; align-items: flex-start; margin-top: 15px;">
+                        <div style="flex: 1; min-width: 320px; text-align: center; background: var(--mc-off-white); padding: 40px; border-radius: var(--radius-md); border: 1px solid var(--mc-gray-200);">
+                            <img src="assets/images/maquina_cafe_al_paso.jpg" alt="MÃ¡quina LÃ­nea Al Paso" style="max-height: 420px; margin: 0 auto; object-fit: contain;">
+                            <div style="margin-top: 20px;">
+                                <span class="badge" style="background: var(--mc-yellow); color: var(--mc-black); padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 0.85rem;">SUPERAUTOMÃTICA VELOCIDAD 1 TOQUE</span>
+                            </div>
+                        </div>
+                        <div style="flex: 1.3; min-width: 320px;">
+                            <span style="color: var(--mc-green); font-weight: bold; letter-spacing: 1.5px; font-size: 0.85rem; text-transform: uppercase;">CAFETERA DE ALTO FLUJO Y AUTOSERVICIO</span>
+                            <h2 style="font-size: 2.8rem; margin: 5px 0 15px;">MÃQUINA LÃNEA AL PASO</h2>
+                            <p style="font-size: 1.15rem; color: var(--mc-gray-600); margin-bottom: 25px;">
+                                La soluciÃ³n definitiva para estaciones de servicio, minimarkets y tiendas de conveniencia. CafÃ© de grano reciÃ©n molido servido en menos de 30 segundos mediante pantalla tÃ¡ctil.
+                            </p>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-yellow); padding-bottom: 8px; margin-bottom: 15px;">ESPECIFICACIONES TÃ‰CNICAS</h4>
+                            <table class="product-spec-table">
+                                <tr><td class="spec-name">Capacidad recomendada</td><td>200 a 450 tazas / dÃ­a</td></tr>
+                                <tr><td class="spec-name">Interfaz de usuario</td><td>Pantalla tÃ¡ctil HD a color de 10.1 pulgadas</td></tr>
+                                <tr><td class="spec-name">Variedades programables</td><td>Hasta 16 recetas (Espresso, Americano, Capuchino, Latte, Moca, Chocolate)</td></tr>
+                                <tr><td class="spec-name">Molinillo y Tolva</td><td>Molinillo de muelas de titanio con tolva de grano de 1.5 kg</td></tr>
+                                <tr><td class="spec-name">Sistema de Leche</td><td>Leche lÃ­quida fresca o polvo soluble con autolavado tÃ©rmico</td></tr>
+                                <tr><td class="spec-name">Conectividad y TelemetrÃ­a</td><td>Monitoreo remoto de consumo y fallas en tiempo real</td></tr>
+                                <tr><td class="spec-name">Dimensiones y Peso</td><td>380 x 690 x 560 mm / 38 kg</td></tr>
+                            </table>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-green); padding-bottom: 8px; margin: 25px 0 15px;">MODALIDADES DE CONTRATACIÃ“N B2B</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-green); margin-bottom: 5px;">COMODATO CONVENIENCIA</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">InstalaciÃ³n sin costo inicial sujeta a volumen comercial de cafÃ© y vasos Marley.</p>
+                                </div>
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-yellow); margin-bottom: 5px;">PLAN INTEGRAL OCS</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">Arriendo con reposiciÃ³n garantizada, visitas tÃ©cnicas semanales y telemetrÃ­a.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                <a href="#soporte" class="btn btn-accent" style="padding: 14px 28px; font-size: 1rem;">
+                                    <i class="ph ph-file-text"></i> COTIZAR ESTA CAFETERA
+                                </a>
+                                <a href="#productos" class="btn btn-secondary" style="padding: 14px 24px; font-size: 1rem;">
+                                    Ver Otras Cafeteras
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3. FICHA: LÃNEA OFICINA -->
+        <div id="view-maquina-oficina" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#productos" class="btn btn-secondary mb-4" style="font-size: 0.85rem; padding: 8px 16px;">
+                        <i class="ph ph-arrow-left"></i> Volver a Productos
+                    </a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 50px; align-items: flex-start; margin-top: 15px;">
+                        <div style="flex: 1; min-width: 320px; text-align: center; background: var(--mc-off-white); padding: 40px; border-radius: var(--radius-md); border: 1px solid var(--mc-gray-200);">
+                            <img src="assets/images/maquina_oficina.jpg" alt="MÃ¡quina LÃ­nea Oficina" style="max-height: 420px; margin: 0 auto; object-fit: contain;">
+                            <div style="margin-top: 20px;">
+                                <span class="badge" style="background: var(--mc-black); color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 0.85rem;">AUTOMÃTICA CORPORATIVA COMPACTA</span>
+                            </div>
+                        </div>
+                        <div style="flex: 1.3; min-width: 320px;">
+                            <span style="color: var(--mc-green); font-weight: bold; letter-spacing: 1.5px; font-size: 0.85rem; text-transform: uppercase;">CAFETERA PARA ESPACIOS DE TRABAJO Y COWORK</span>
+                            <h2 style="font-size: 2.8rem; margin: 5px 0 15px;">MÃQUINA LÃNEA OFICINA</h2>
+                            <p style="font-size: 1.15rem; color: var(--mc-gray-600); margin-bottom: 25px;">
+                                Eleva la productividad y la experiencia de tus colaboradores con cafÃ© reciÃ©n molido en grano. Silenciosa, intuitiva y libre de desorden para oficinas y salas de reuniÃ³n.
+                            </p>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-yellow); padding-bottom: 8px; margin-bottom: 15px;">ESPECIFICACIONES TÃ‰CNICAS</h4>
+                            <table class="product-spec-table">
+                                <tr><td class="spec-name">Capacidad recomendada</td><td>40 a 120 tazas / dÃ­a</td></tr>
+                                <tr><td class="spec-name">Molinillo integrado</td><td>Muelas cÃ³nicas cerÃ¡micas ultra silenciosas</td></tr>
+                                <tr><td class="spec-name">DepÃ³sito de agua</td><td>Tanque autÃ³nomo de 4L o conexiÃ³n directa opcional</td></tr>
+                                <tr><td class="spec-name">Selecciones One-Touch</td><td>Espresso, CafÃ© Largo, Americano, Capuchino, Cortado y Agua caliente</td></tr>
+                                <tr><td class="spec-name">Capacidad de granos</td><td>Tolva hermÃ©tica de 1.0 kg</td></tr>
+                                <tr><td class="spec-name">Mantenimiento</td><td>Ciclos de descalcificaciÃ³n y limpieza automÃ¡ticos</td></tr>
+                                <tr><td class="spec-name">Dimensiones y Peso</td><td>300 x 480 x 450 mm / 14 kg</td></tr>
+                            </table>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-green); padding-bottom: 8px; margin: 25px 0 15px;">MODALIDADES DE CONTRATACIÃ“N B2B</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-green); margin-bottom: 5px;">PLAN ALL-INCLUSIVE</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">MÃ¡quina + CafÃ© mensual en grano + Vasos compostables + Servicio tÃ©cnico programado.</p>
+                                </div>
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-yellow); margin-bottom: 5px;">VENTA DIRECTA CORPORATIVA</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">AdquisiciÃ³n con garantÃ­a oficial de 2 aÃ±os y precio mayorista en insumos.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                <a href="#soporte" class="btn btn-accent" style="padding: 14px 28px; font-size: 1rem;">
+                                    <i class="ph ph-file-text"></i> COTIZAR ESTA CAFETERA
+                                </a>
+                                <a href="#productos" class="btn btn-secondary" style="padding: 14px 24px; font-size: 1rem;">
+                                    Ver Otras Cafeteras
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 4. FICHA: LÃNEA PODS -->
+        <div id="view-maquina-pods" class="view">
+            <section class="section" style="background: var(--mc-white);">
+                <div class="container">
+                    <a href="#productos" class="btn btn-secondary mb-4" style="font-size: 0.85rem; padding: 8px 16px;">
+                        <i class="ph ph-arrow-left"></i> Volver a Productos
+                    </a>
+                    <div style="display: flex; flex-wrap: wrap; gap: 50px; align-items: flex-start; margin-top: 15px;">
+                        <div style="flex: 1; min-width: 320px; text-align: center; background: var(--mc-off-white); padding: 40px; border-radius: var(--radius-md); border: 1px solid var(--mc-gray-200);">
+                            <img src="assets/images/maquina_pods.jpg" alt="MÃ¡quina LÃ­nea Pods" style="max-height: 420px; margin: 0 auto; object-fit: contain;">
+                            <div style="margin-top: 20px;">
+                                <span class="badge" style="background: var(--mc-yellow); color: var(--mc-black); padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 0.85rem;">DOSIS INDIVIDUAL / CERO MERMA</span>
+                            </div>
+                        </div>
+                        <div style="flex: 1.3; min-width: 320px;">
+                            <span style="color: var(--mc-green); font-weight: bold; letter-spacing: 1.5px; font-size: 0.85rem; text-transform: uppercase;">CAFETERA PARA PANADERÃAS, PYMES Y HABITACIONES</span>
+                            <h2 style="font-size: 2.8rem; margin: 5px 0 15px;">MÃQUINA LÃNEA PODS</h2>
+                            <p style="font-size: 1.15rem; color: var(--mc-gray-600); margin-bottom: 25px;">
+                                Control total sobre el inventario. Cada preparaciÃ³n es una porciÃ³n sellada de cafÃ© Marley, garantizando frescura permanente, cero mermas y operaciÃ³n inmediata para cualquier vendedor.
+                            </p>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-yellow); padding-bottom: 8px; margin-bottom: 15px;">ESPECIFICACIONES TÃ‰CNICAS</h4>
+                            <table class="product-spec-table">
+                                <tr><td class="spec-name">Capacidad recomendada</td><td>20 a 70 tazas / dÃ­a</td></tr>
+                                <tr><td class="spec-name">Sistema de extracciÃ³n</td><td>Bomba de presiÃ³n italiana de 19 Bares</td></tr>
+                                <tr><td class="spec-name">Tiempo de calentamiento</td><td>ThermoBlock rÃ¡pido en solo 25 segundos</td></tr>
+                                <tr><td class="spec-name">Formato de cafÃ©</td><td>Pods E.S.E. compostables y cÃ¡psulas compatibles Marley</td></tr>
+                                <tr><td class="spec-name">DepÃ³sito de agua</td><td>1.2 Litros removible con visor de nivel</td></tr>
+                                <tr><td class="spec-name">ExpulsiÃ³n de cÃ¡psulas</td><td>AutomÃ¡tica a contenedor interno (hasta 12 unidades)</td></tr>
+                                <tr><td class="spec-name">Dimensiones y Peso</td><td>160 x 310 x 260 mm / 4.2 kg (Ultra compacta)</td></tr>
+                            </table>
+
+                            <h4 style="border-bottom: 2px solid var(--mc-green); padding-bottom: 8px; margin: 25px 0 15px;">MODALIDADES DE CONTRATACIÃ“N B2B</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-green); margin-bottom: 5px;">COMODATO POR CAJAS</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">Equipo sin costo de arriendo con pedido mÃ­nimo de 3 cajas de pods mensuales.</p>
+                                </div>
+                                <div style="background: var(--mc-off-white); padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--mc-gray-200);">
+                                    <h5 style="color: var(--mc-yellow); margin-bottom: 5px;">PACK BIENVENIDA PYME</h5>
+                                    <p style="font-size: 0.85rem; color: var(--mc-gray-600);">MÃ¡quina en propiedad + 150 pods surtidos + exhibidor oficial Marley.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                <a href="#soporte" class="btn btn-accent" style="padding: 14px 28px; font-size: 1rem;">
+                                    <i class="ph ph-file-text"></i> COTIZAR ESTA CAFETERA
+                                </a>
+                                <a href="#productos" class="btn btn-secondary" style="padding: 14px 24px; font-size: 1rem;">
+                                    Ver Otras Cafeteras
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
 
         <!-- ==========================================
-             VISTA 7: ACADEMY
+             VISTA 7: ACADEMY (ACCESO EXCLUSIVO CLIENTES)
         =========================================== -->
         <div id="view-academy" class="view">
             <section class="section" style="background: var(--mc-black); color: var(--mc-white); min-height: 80vh; display: flex; align-items: center;">
-                <div class="container">
-                    <div class="text-center mb-8">
-                        <h2 style="color: var(--mc-yellow); font-size: 3rem; margin-bottom: 10px;">MARLEY ACADEMY</h2>
-                        <p style="font-size: 1.2rem; color: var(--mc-gray-300);">Aprende. Prepara. Opera mejor.</p>
+                <div class="container" style="max-width: 720px; text-align: center;">
+                    <div style="width: 80px; height: 80px; background: rgba(253,184,19,0.15); border: 2px solid var(--mc-yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; font-size: 2.5rem; color: var(--mc-yellow);">
+                        <i class="ph ph-lock-key"></i>
                     </div>
-
-                    <div class="dashboard-grid">
-                        <div class="card video-card" style="background: transparent; border: 1px solid var(--mc-gray-800); border-top: 4px solid var(--mc-green); display: flex; flex-direction: column; height: 100%;" data-title="OPERACIÓN Y LIMPIEZA">
-                            <img src="assets/images/maquina_bar.jpg" alt="Video Placeholder" class="card-image" style="opacity: 0.7;">
-                            <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
-                            <h3 class="mb-2" style="color: var(--mc-white);">OPERACIÓN Y LIMPIEZA</h3>
-                            <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.9rem;">Video referencial sobre operación, limpieza y cuidado de máquinas de café.</p>
-                            <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Video</span>
-                        </div>
-                        <div class="card video-card" style="background: transparent; border: 1px solid var(--mc-gray-800); border-top: 4px solid var(--mc-yellow); display: flex; flex-direction: column; height: 100%;" data-title="PREPARACIÓN PERFECTA">
-                            <img src="assets/images/marley-producto-molido.png" alt="Preparación" class="card-image" style="opacity: 0.7;">
-                            <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
-                            <h3 class="mb-2" style="color: var(--mc-white);">PREPARACIÓN PERFECTA</h3>
-                            <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.9rem;">Video referencial sobre preparación, utilización adecuada del equipo y consistencia.</p>
-                            <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Video</span>
-                        </div>
-                        <div class="card video-card" style="background: transparent; border: 1px solid var(--mc-gray-800); border-top: 4px solid var(--mc-green); display: flex; flex-direction: column; height: 100%;" data-title="RESOLUCIÓN DE PROBLEMAS">
-                            <img src="assets/images/marley-cafe-granos.png" alt="Soporte visual" class="card-image" style="opacity: 0.7;">
-                            <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
-                            <h3 class="mb-2" style="color: var(--mc-white);">RESOLUCIÓN DE PROBLEMAS</h3>
-                            <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.9rem;">Comprobaciones básicas antes de solicitar soporte.</p>
-                            <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white);">Ver Video</span>
-                        </div>
+                    <span style="color: var(--mc-yellow); font-family: var(--font-heading); letter-spacing: 2px; font-size: 0.9rem; text-transform: uppercase;">ACCESO RESTRINGIDO A CLIENTES ACTIVOS</span>
+                    <h2 style="color: var(--mc-white); font-size: 2.8rem; margin: 10px 0 20px;">MARLEY ACADEMY B2B</h2>
+                    <p style="font-size: 1.15rem; color: var(--mc-gray-300); margin-bottom: 35px; line-height: 1.6;">
+                        Marley Academy es un beneficio exclusivo diseñado para el personal y baristas de empresas con convenio activo. Inicia sesión en el <strong>Portal Clientes</strong> para acceder a los módulos de capacitación técnica, calibración de molinos y preparación de recetas oficiales.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                        <a href="#portal-login" class="btn btn-accent" style="padding: 14px 28px; font-size: 1rem;">
+                            <i class="ph ph-user-check"></i> INGRESAR AL PORTAL CLIENTES
+                        </a>
+                        <a href="#home" class="btn btn-secondary" style="border-color: white; color: white; padding: 14px 24px;">
+                            Volver al Inicio
+                        </a>
                     </div>
                 </div>
             </section>
@@ -773,11 +1092,57 @@
                                 <p style="font-size: 0.8rem; color: var(--mc-green); font-weight: bold;" class="mb-4">ESTADO: NORMAL</p>
                                 <div style="display: flex; flex-direction: column; gap: 10px;">
                                     <a href="#soporte" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px;">Soporte Técnico</a>
-                                    <a href="#academy" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px;">Ver Academy</a>
+                                    <a href="#portal-academy" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px;">Ver Academy Exclusivo</a>
                                 </div>
                             </div>
                         </div>
 
+                    </div>
+
+                    <!-- SECCIÓN EXCLUSIVA DENTRO DEL PORTAL: MARLEY ACADEMY -->
+                    <div id="portal-academy" style="margin-top: 50px; background: #181818; border-radius: var(--radius-md); padding: 40px; color: var(--mc-white); border-top: 4px solid var(--mc-yellow);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                            <div>
+                                <span style="background: var(--mc-yellow); color: var(--mc-black); padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; letter-spacing: 1px;">
+                                    EXCLUSIVO CLIENTES MARLEY B2B
+                                </span>
+                                <h3 style="color: var(--mc-white); font-size: 1.8rem; margin-top: 10px; font-family: var(--font-heading);">
+                                    🎓 MARLEY ACADEMY: CAPACITACIÓN & CALIBRACIÓN
+                                </h3>
+                                <p style="color: var(--mc-gray-300); font-size: 0.95rem; margin-top: 4px;">
+                                    Módulos interactivos y certificaciones prácticas exclusivas para tu equipo de servicio.
+                                </p>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" style="border-color: white; color: white; font-size: 0.85rem;" onclick="alert('Descargando Guía de Calibración Marley Coffee (PDF)');">
+                                    <i class="ph ph-file-pdf"></i> Descargar Manual PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="card video-card" style="background: #222222; border: 1px solid #333; border-top: 4px solid var(--mc-green); display: flex; flex-direction: column; height: 100%;" data-title="OPERACIÓN Y LIMPIEZA DIARIA">
+                                <img src="assets/images/maquina_bar.jpg" alt="Video Placeholder" class="card-image" style="opacity: 0.7;">
+                                <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
+                                <h4 class="mb-2" style="color: var(--mc-white); font-size: 1.05rem;">OPERACIÓN Y LIMPIEZA DIARIA</h4>
+                                <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.85rem;">Procedimiento oficial para purga, lavado de lancetas y filtros de grupos de erogación.</p>
+                                <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white); font-size: 0.85rem;">Ver Video Módulo</span>
+                            </div>
+                            <div class="card video-card" style="background: #222222; border: 1px solid #333; border-top: 4px solid var(--mc-yellow); display: flex; flex-direction: column; height: 100%;" data-title="CALIBRACIÓN DE MOLINO Y EXTRACCIÓN">
+                                <img src="assets/images/marley-producto-molido.png" alt="Preparación" class="card-image" style="opacity: 0.7;">
+                                <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
+                                <h4 class="mb-2" style="color: var(--mc-white); font-size: 1.05rem;">CALIBRACIÓN Y EXTRACCIÓN</h4>
+                                <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.85rem;">Ajuste de punto de molienda (ratio 1:2) y tiempo de caída para lograr crema elástica.</p>
+                                <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white); font-size: 0.85rem;">Ver Video Módulo</span>
+                            </div>
+                            <div class="card video-card" style="background: #222222; border: 1px solid #333; border-top: 4px solid var(--mc-green); display: flex; flex-direction: column; height: 100%;" data-title="RESOLUCIÓN RÁPIDA DE INCIDENCIAS">
+                                <img src="assets/images/marley-cafe-granos.png" alt="Soporte visual" class="card-image" style="opacity: 0.7;">
+                                <div class="play-overlay"><i class="ph ph-play-fill"></i></div>
+                                <h4 class="mb-2" style="color: var(--mc-white); font-size: 1.05rem;">RESOLUCIÓN DE PROBLEMAS</h4>
+                                <p class="mb-4" style="color: var(--mc-gray-300); font-size: 0.85rem;">Comprobaciones de presión de caldera, purga de aire y reinicio antes de levantar ticket.</p>
+                                <span class="btn btn-secondary w-full mt-auto" style="border-color: var(--mc-white); color: var(--mc-white); font-size: 0.85rem;">Ver Video Módulo</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -891,6 +1256,89 @@
     <!-- FOOTER -->
     <footer class="footer" style="background-color: #242424; color: var(--mc-white); padding: 60px 0 0 0; font-family: 'Courier New', Courier, monospace;">
         <div class="container">
+
+            <!-- ASISTENTE B2B: MÃQUINAS RECOMENDADAS SEGÃšN GIRO COMERCIAL -->
+            <div class="footer-assistant-box">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; border-bottom: 1px solid #333; padding-bottom: 20px;">
+                    <div>
+                        <span style="color: var(--mc-yellow); font-family: var(--font-heading); letter-spacing: 1.5px; font-size: 0.85rem; text-transform: uppercase;">
+                            <i class="ph ph-sliders"></i> ASISTENTE DE EQUIPAMIENTO B2B
+                        </span>
+                        <h3 style="color: var(--mc-white); font-size: 1.6rem; margin-top: 5px; font-family: var(--font-heading);">
+                            MÃQUINA RECOMENDADA SEGÃšN EL GIRO DE TU NEGOCIO
+                        </h3>
+                        <p style="color: var(--mc-gray-300); font-size: 0.95rem; margin-top: 5px; max-width: 650px;">
+                            Selecciona tu rubro y descubre al instante la soluciÃ³n de cafetera profesional, capacidad sugerida y formato de abastecimiento ideal para tu volumen.
+                        </p>
+                    </div>
+                    <div style="min-width: 280px; flex: 1; max-width: 400px;">
+                        <label style="color: var(--mc-yellow); font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; display: block;">
+                            SELECCIONA EL GIRO DE TU NEGOCIO:
+                        </label>
+                        <select id="footer-giro-select" class="form-control" style="background: #252525; color: white; border: 1px solid var(--mc-yellow); font-size: 0.95rem; font-weight: 500; cursor: pointer; padding: 12px;">
+                            <option value="horeca">ðŸ¨ CafeterÃ­a, Restaurante o Bar (HORECA)</option>
+                            <option value="oficina">ðŸ¢ Empresa, Oficina Corporativa o Cowork (OCS)</option>
+                            <option value="conveniencia">â›½ EstaciÃ³n de Servicio o Tienda de Conveniencia</option>
+                            <option value="panaderia">ðŸ¥– PanaderÃ­a, PastelerÃ­a o CafeterÃ­a de Barrio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Interactiva DinÃ¡mica de Cafetera Recomendada -->
+                <div id="footer-recommender-result" class="recommender-result">
+                    <div style="width: 140px; height: 140px; background: white; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img id="recom-img" src="assets/images/maquina_bar.jpg" alt="MÃ¡quina Recomendada" style="max-height: 100%; object-fit: contain;">
+                    </div>
+                    <div style="flex: 1;">
+                        <span id="recom-badge" style="background: var(--mc-green); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase;">MÃQUINA RECOMENDADA PARA HORECA</span>
+                        <h4 id="recom-title" style="color: var(--mc-white); font-size: 1.5rem; margin: 8px 0 5px; font-family: var(--font-heading);">MÃQUINA LÃNEA BAR (TRADICIONAL ESPRESSO)</h4>
+                        <p id="recom-desc" style="color: var(--mc-gray-300); font-size: 0.9rem; line-height: 1.5; margin-bottom: 12px;">
+                            Ideal para alta demanda gastronÃ³mica. 2 grupos termocompensados E61, lancetas de vapor de alto rendimiento y caldera de 11L para extraer la mÃ¡xima crema y cuerpo de los granos Buffalo Soldier.
+                        </p>
+                        <p id="recom-cap" style="color: var(--mc-yellow); font-size: 0.85rem; font-weight: 600; margin-bottom: 15px;">
+                            <i class="ph ph-cup"></i> Capacidad sugerida: 150 a 350 tazas / dÃ­a Â· Modalidad: Comodato por cafÃ© o arriendo.
+                        </p>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <a id="recom-link" href="#maquina-bar" class="btn btn-secondary" style="border-color: white; color: white; font-size: 0.85rem; padding: 8px 16px;">
+                                <i class="ph ph-file-text"></i> Ver Ficha Completa
+                            </a>
+                            <a href="#soporte" class="btn btn-accent" style="font-size: 0.85rem; padding: 8px 18px;">
+                                <i class="ph ph-chat-circle-dots"></i> Cotizar para mi Negocio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEWSLETTER CORPORATIVO MARLEY B2B -->
+            <div style="background: #181818; border: 1px solid #333; border-radius: var(--radius-md); padding: 35px 40px; margin-bottom: 50px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 25px;">
+                    <div style="max-width: 550px;">
+                        <span style="color: var(--mc-yellow); font-family: var(--font-heading); letter-spacing: 1px; font-size: 0.85rem; text-transform: uppercase;">
+                            <i class="ph ph-envelope-simple"></i> COMUNIDAD COMERCIAL
+                        </span>
+                        <h3 style="color: var(--mc-white); font-size: 1.6rem; margin: 5px 0 8px; font-family: var(--font-heading);">
+                            SUSCRÃBETE AL NEWSLETTER B2B MARLEY COFFEE
+                        </h3>
+                        <p style="color: var(--mc-gray-300); font-size: 0.95rem; line-height: 1.5; margin: 0;">
+                            Recibe reportes de consumo de cafÃ© en Chile, novedades de mÃ¡quinas, promociones por volumen y consejos de rentabilidad para tu operaciÃ³n.
+                        </p>
+                    </div>
+                    <div style="flex: 1; min-width: 300px; max-width: 500px;">
+                        <form id="newsletter-form" class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('newsletter-msg').classList.remove('hidden'); this.style.display='none';">
+                            <input type="email" required placeholder="correo.empresa@tu-negocio.cl" class="form-control" style="background: #252525; color: white; border: 1px solid #444; padding: 12px 16px; font-size: 0.95rem;">
+                            <button type="submit" class="btn btn-accent" style="flex-shrink: 0; padding: 12px 22px; font-size: 0.9rem;">
+                                SUSCRIBIRME
+                            </button>
+                        </form>
+                        <div id="newsletter-msg" class="hidden" style="background: rgba(56, 76, 50, 0.4); border: 1px solid var(--mc-green); color: var(--mc-white); padding: 14px 20px; border-radius: 4px; font-size: 0.9rem;">
+                            <i class="ph ph-check-circle" style="color: var(--mc-yellow); font-size: 1.2rem; vertical-align: middle; margin-right: 8px;"></i>
+                            <strong>Â¡SuscripciÃ³n exitosa!</strong> Te hemos enviado la GuÃ­a B2B de Calidad de CafÃ© a tu correo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-grid" style="display: grid; grid-template-columns: 350px 1fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 60px;">
                 <!-- Left Column -->
                 <div style="border-right: 1px solid #444; padding-right: 30px; display: flex; flex-direction: column; align-items: center;">
