@@ -128,24 +128,38 @@
         <div id="view-home" class="view active">
             
             <!-- BANNER HERO ÚNICO (VIDEO EN ALTA DEFINICIÓN + SEO PROPUESTA DE VALOR + 1 SOLO CTA) -->
-            <section class="hero-single-banner">
-                <video autoplay muted loop playsinline poster="assets/images/banner-espresso-machine.jpg" class="hero-single-bg">
-                    <source src="assets/coffee-serve.mp4" type="video/mp4">
-                </video>
-                <div class="hero-single-overlay"></div>
-                <div class="container">
+            <section class="hero-single-banner hero-espresso">
+                <div class="hero-glow" aria-hidden="true"></div>
+                <div class="container hero-espresso-grid">
                     <div class="hero-single-content">
                         <div class="hero-badge">
-                            <i class="ph ph-coffee"></i> PROPUESTA DE VALOR MARLEY COFFEE CHILE
+                            <span class="hero-badge-dot"></span> PROPUESTA DE VALOR MARLEY COFFEE CHILE
                         </div>
-                        <h1>SOLUCIONES INTEGRALES DE CAFÉ B2B PARA TU NEGOCIO</h1>
+                        <h1>SOLUCIONES INTEGRALES DE <span class="hero-accent">CAFÉ B2B</span> PARA TU NEGOCIO</h1>
                         <p class="hero-lead">
                             Potencia tu operación con <strong>café de especialidad 100% orgánico</strong>, <strong>máquinas de café profesionales en comodato o arriendo</strong>, soporte técnico continuo y abastecimiento garantizado para hoteles, restaurantes, cafeterías, empresas y retail en todo Chile.
                         </p>
-                        <div>
-                            <a href="#productos" class="btn btn-accent" style="font-size: 1.1rem; padding: 15px 36px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 1.2px; box-shadow: 0 4px 20px rgba(253, 184, 19, 0.4);">
+                        <div class="hero-actions">
+                            <a href="#productos" class="btn btn-accent hero-cta">
                                 <i class="ph ph-squares-four"></i> VER PRODUCTOS
                             </a>
+                        </div>
+                        <ul class="hero-stats">
+                            <li><strong>100%</strong><span>Orgánico certificado</span></li>
+                            <li><strong>24/7</strong><span>Soporte técnico</span></li>
+                            <li><strong>Todo Chile</strong><span>Cobertura nacional</span></li>
+                        </ul>
+                    </div>
+                    <div class="hero-media">
+                        <div class="hero-media-frame">
+                            <video autoplay muted loop playsinline preload="auto" poster="assets/images/hero-espresso-poster.jpg" class="hero-media-video">
+                                <source src="assets/hero-espresso.mp4" type="video/mp4">
+                            </video>
+                            <div class="hero-media-shade" aria-hidden="true"></div>
+                        </div>
+                        <div class="hero-media-tag">
+                            <i class="ph ph-coffee-bean"></i>
+                            <div><strong>Extracción perfecta</strong><span>Espresso de especialidad Marley</span></div>
                         </div>
                     </div>
                 </div>
