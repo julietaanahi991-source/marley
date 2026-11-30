@@ -594,14 +594,14 @@ img, video { max-width: 100%; height: auto; display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.38;
-  filter: contrast(110%) brightness(85%);
+  opacity: 0.52;
+  filter: contrast(115%) brightness(88%);
   z-index: 1;
 }
 .hero-single-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.92) 0%, rgba(14,14,14,0.82) 45%, rgba(0,0,0,0.65) 100%);
+  background: linear-gradient(135deg, rgba(0,0,0,0.88) 0%, rgba(14,14,14,0.72) 45%, rgba(0,0,0,0.58) 100%);
   z-index: 2;
 }
 .hero-single-content {
@@ -674,26 +674,62 @@ img, video { max-width: 100%; height: auto; display: block; }
   margin: 0;
 }
 
-/* Partners & Social Proof Bar */
+/* Partners & Social Proof Bar Marquee (Estilo Cetrik) */
 .partners-bar {
   background: #111111;
-  padding: 50px 0;
+  padding: 55px 0 60px;
   border-bottom: 1px solid var(--mc-gray-800);
-  text-align: center;
+  overflow: hidden;
+  position: relative;
 }
-.partners-grid {
+.partners-subtitle {
+  color: var(--mc-yellow);
+  font-family: var(--font-heading);
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.partners-title {
+  color: var(--mc-white);
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+.marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+.marquee-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+  will-change: transform;
+}
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
   align-items: center;
-  gap: 18px 25px;
-  margin-top: 30px;
+  gap: 20px;
+  padding-right: 20px;
+}
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 .partner-pill {
   background: #1c1c1c;
   border: 1px solid #333;
-  padding: 12px 22px;
-  border-radius: 6px;
+  padding: 14px 24px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -701,13 +737,19 @@ img, video { max-width: 100%; height: auto; display: block; }
   font-family: var(--font-heading);
   font-size: 0.95rem;
   letter-spacing: 1px;
+  white-space: nowrap;
   transition: all 0.3s ease;
+}
+.partner-pill i {
+  color: var(--mc-yellow);
+  font-size: 1.2rem;
 }
 .partner-pill:hover {
   border-color: var(--mc-yellow);
   color: var(--mc-yellow);
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(253, 184, 19, 0.15);
+  background: #242424;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(253, 184, 19, 0.2);
 }
 
 /* Ficha de Producto de Cafetera */

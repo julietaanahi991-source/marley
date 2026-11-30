@@ -127,9 +127,11 @@
         =========================================== -->
         <div id="view-home" class="view active">
             
-            <!-- BANNER HERO ÚNICO (NEGRO CON FOTO Y SEO PROPUESTA DE VALOR) -->
+            <!-- BANNER HERO ÚNICO (VIDEO EN ALTA DEFINICIÓN + SEO PROPUESTA DE VALOR + 1 SOLO CTA) -->
             <section class="hero-single-banner">
-                <img src="assets/images/horeca.jpg" alt="Café Marley B2B Soluciones Corporativas" class="hero-single-bg">
+                <video autoplay muted loop playsinline poster="assets/images/horeca.jpg" class="hero-single-bg">
+                    <source src="assets/coffee-serve.mp4" type="video/mp4">
+                </video>
                 <div class="hero-single-overlay"></div>
                 <div class="container">
                     <div class="hero-single-content">
@@ -140,12 +142,9 @@
                         <p class="hero-lead">
                             Potencia tu operación con <strong>café de especialidad 100% orgánico</strong>, <strong>máquinas de café profesionales en comodato o arriendo</strong>, soporte técnico continuo y abastecimiento garantizado para hoteles, restaurantes, cafeterías, empresas y retail en todo Chile.
                         </p>
-                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                            <a href="#productos" class="btn btn-accent" style="font-size: 1.05rem; padding: 14px 30px;">
+                        <div>
+                            <a href="#productos" class="btn btn-accent" style="font-size: 1.1rem; padding: 15px 36px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 1.2px; box-shadow: 0 4px 20px rgba(253, 184, 19, 0.4);">
                                 <i class="ph ph-squares-four"></i> VER PRODUCTOS
-                            </a>
-                            <a href="#soporte" class="btn btn-secondary" style="border-color: var(--mc-white); color: var(--mc-white); font-size: 1.05rem; padding: 14px 28px;">
-                                <i class="ph ph-chat-circle-dots"></i> COTIZAR ASESORÍA B2B
                             </a>
                         </div>
                     </div>
@@ -195,20 +194,40 @@
                 </div>
             </section>
 
-            <!-- CINTA CON MARCAS QUE YA TRABAJAN CON MARLEY -->
+            <!-- CINTA CON MARCAS QUE YA TRABAJAN CON MARLEY (TIRA MÓVIL CONTINUA ESTILO CETRIK) -->
             <section class="partners-bar">
-                <div class="container">
-                    <p style="color: var(--mc-yellow); font-family: var(--font-heading); letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 5px;">CONFIANZA EMPRESARIAL COMPROBADA</p>
-                    <h3 style="color: var(--mc-white); font-size: 1.8rem; letter-spacing: 1px;">EMPRESAS Y PARTNERS QUE CONFÍAN EN MARLEY COFFEE</h3>
-                    <div class="partners-grid">
-                        <div class="partner-pill"><i class="ph ph-gas-pump" style="color: var(--mc-yellow);"></i> Pronto Copec</div>
-                        <div class="partner-pill"><i class="ph ph-storefront" style="color: var(--mc-yellow);"></i> Upa! Shell</div>
-                        <div class="partner-pill"><i class="ph ph-guitar" style="color: var(--mc-yellow);"></i> Hard Rock Cafe</div>
-                        <div class="partner-pill"><i class="ph ph-bank" style="color: var(--mc-yellow);"></i> Banco Santander</div>
-                        <div class="partner-pill"><i class="ph ph-buildings" style="color: var(--mc-yellow);"></i> Universidad Adolfo Ibáñez</div>
-                        <div class="partner-pill"><i class="ph ph-fork-knife" style="color: var(--mc-yellow);"></i> Sodexo Chile</div>
-                        <div class="partner-pill"><i class="ph ph-shield-check" style="color: var(--mc-yellow);"></i> Aramark</div>
-                        <div class="partner-pill"><i class="ph ph-bed" style="color: var(--mc-yellow);"></i> Hotel W Santiago</div>
+                <div class="container text-center">
+                    <p class="partners-subtitle">CONFIANZA EMPRESARIAL COMPROBADA</p>
+                    <h3 class="partners-title">EMPRESAS Y PARTNERS QUE CONFÍAN EN MARLEY COFFEE</h3>
+                </div>
+                <div class="marquee-wrapper">
+                    <div class="marquee-track">
+                        <!-- Primer grupo de marcas -->
+                        <div class="marquee-group">
+                            <div class="partner-pill"><i class="ph ph-gas-pump"></i> Pronto Copec</div>
+                            <div class="partner-pill"><i class="ph ph-storefront"></i> Upa! Shell</div>
+                            <div class="partner-pill"><i class="ph ph-guitar"></i> Hard Rock Cafe</div>
+                            <div class="partner-pill"><i class="ph ph-bank"></i> Banco Santander</div>
+                            <div class="partner-pill"><i class="ph ph-buildings"></i> Universidad Adolfo Ibáñez</div>
+                            <div class="partner-pill"><i class="ph ph-fork-knife"></i> Sodexo Chile</div>
+                            <div class="partner-pill"><i class="ph ph-shield-check"></i> Aramark</div>
+                            <div class="partner-pill"><i class="ph ph-bed"></i> Hotel W Santiago</div>
+                            <div class="partner-pill"><i class="ph ph-lightning"></i> Enel Generación</div>
+                            <div class="partner-pill"><i class="ph ph-shopping-bag"></i> Falabella Retail</div>
+                        </div>
+                        <!-- Segundo grupo duplicado para loop infinito sin salto -->
+                        <div class="marquee-group" aria-hidden="true">
+                            <div class="partner-pill"><i class="ph ph-gas-pump"></i> Pronto Copec</div>
+                            <div class="partner-pill"><i class="ph ph-storefront"></i> Upa! Shell</div>
+                            <div class="partner-pill"><i class="ph ph-guitar"></i> Hard Rock Cafe</div>
+                            <div class="partner-pill"><i class="ph ph-bank"></i> Banco Santander</div>
+                            <div class="partner-pill"><i class="ph ph-buildings"></i> Universidad Adolfo Ibáñez</div>
+                            <div class="partner-pill"><i class="ph ph-fork-knife"></i> Sodexo Chile</div>
+                            <div class="partner-pill"><i class="ph ph-shield-check"></i> Aramark</div>
+                            <div class="partner-pill"><i class="ph ph-bed"></i> Hotel W Santiago</div>
+                            <div class="partner-pill"><i class="ph ph-lightning"></i> Enel Generación</div>
+                            <div class="partner-pill"><i class="ph ph-shopping-bag"></i> Falabella Retail</div>
+                        </div>
                     </div>
                 </div>
             </section>

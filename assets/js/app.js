@@ -88,6 +88,16 @@ document.addEventListener('DOMContentLoaded', () => {
         updateNavActive(navLinksDesktop, hash);
         updateNavActive(navLinksMobile, hash);
         
+        // Ocultar footer en el panel de ejecutivos/admin
+        const footerEl = document.querySelector('.footer');
+        if (footerEl) {
+            if (hash === '#admin') {
+                footerEl.style.display = 'none';
+            } else {
+                footerEl.style.display = 'block';
+            }
+        }
+
         window.scrollTo(0,0);
     }
 
